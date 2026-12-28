@@ -7,89 +7,114 @@
 <title>명함딸깍 · 명함 신청 샘플</title>
 <style>
   :root{
-    --page:#090c11; --panel:#111722; --line:#222c3a; --txt:#e9eef7; --mut:#8b9ab0;
-    --gold:#e3c17a; --gold2:#c9a35c;
+    --page:#070a10; --panel:#111827; --panel-2:#0b111b; --line:#222d3e; --line-2:#1a2433;
+    --txt:#eaf0fa; --mut:#8f9fb6; --mut-2:#61728a;
+    --gold:#e3c17a; --gold2:#c9a35c; --gold3:#9c7a3f; --red:#ff8a7a;
+    --sh-btn:0 3px 0 #05080e, 0 12px 20px -8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+    --sh-btn-down:0 1px 0 #05080e, 0 6px 12px -8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05);
+    --sh-gold:0 5px 0 #7d5f2c, 0 16px 26px -10px rgba(227,193,122,.45), inset 0 1px 0 rgba(255,255,255,.65);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
-    background:radial-gradient(120% 60% at 50% 0%, #121a26 0%, #090c11 55%);
+    background:radial-gradient(120% 60% at 50% 0%, #151f32 0%, #0a1019 48%, #070a10 100%);
     color:var(--txt); font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
     min-height:100vh; padding:12px 16px calc(48px + env(safe-area-inset-bottom));
-    max-width:680px; margin:0 auto;
+    max-width:680px; margin:0 auto; overflow-x:hidden;
   }
   .bar{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:10px}
-  .back{width:44px;height:44px;border-radius:50%;border:1px solid #263141;background:#0d131c;
-    color:#e9eef7;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .back{width:44px;height:44px;border-radius:50%;border:1px solid #2e3d54;background:linear-gradient(180deg,#182336,#0c121c);
+    color:#eaf0fa;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;
+    box-shadow:var(--sh-btn);transition:transform .14s, box-shadow .14s, border-color .14s}
   .back[hidden]{display:none}
-  .back:active{background:#16202d}
+  .back:hover{border-color:#4a5e7d}
+  .back:active{transform:translateY(2px);box-shadow:var(--sh-btn-down)}
   .stepno{font-size:12px;color:var(--mut);letter-spacing:.1em;margin-left:auto}
   .step{display:none}
   .step.on{display:block}
-  h1{font-size:22px;margin:4px 0 4px;letter-spacing:-.3px}
+  h1{font-size:22px;margin:4px 0 4px;letter-spacing:-.3px;text-shadow:0 1px 0 rgba(0,0,0,.5)}
   .lead{font-size:13px;color:var(--mut);margin:0 0 18px;line-height:1.5}
 
-  .picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .picks{display:grid;grid-template-columns:1fr 1fr;gap:11px}
   .pick{
-    display:flex;align-items:center;gap:9px;border:1px solid #2a3647;background:#0d131c;
-    color:#c8d4e4;border-radius:14px;padding:15px 13px;font-size:14.5px;font-family:inherit;
-    cursor:pointer;text-align:left;min-height:52px;
+    display:flex;align-items:center;gap:10px;border:1px solid #2f3f57;background:linear-gradient(180deg,#182336 0%,#0c121c 100%);
+    color:#cfdaeb;border-radius:15px;padding:14px 13px;font-size:14.5px;font-family:inherit;
+    cursor:pointer;text-align:left;min-height:54px;box-shadow:var(--sh-btn);
+    transition:transform .14s, box-shadow .14s, border-color .14s, color .14s, background .14s;
   }
-  .pick .e{font-size:18px}
-  .pick[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:rgba(227,193,122,.08)}
+  .pick .e{font-size:18px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+  .pick:hover{border-color:#44597a;transform:translateY(-1px)}
+  .pick:active{transform:translateY(2px);box-shadow:var(--sh-btn-down)}
+  .pick[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:linear-gradient(180deg,rgba(227,193,122,.20),rgba(227,193,122,.05));
+    box-shadow:0 3px 0 #6d5324, 0 12px 22px -8px rgba(227,193,122,.30), inset 0 1px 0 rgba(255,255,255,.18)}
 
   .field{display:block}
   .label{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px}
   .label:first-child{margin-top:0}
   input[type=text],input[type=email],input[type=tel]{
-    width:100%;background:#0c121a;border:1px solid #263141;border-radius:12px;
+    width:100%;background:linear-gradient(180deg,#0a1018,#0d141e);border:1px solid #2a3850;border-radius:12px;
     padding:13px 14px;color:#fff;font-size:16px;font-family:inherit;outline:none;
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.06);
     transition:border-color .15s, box-shadow .15s;
   }
-  input::placeholder{color:#4d5c70}
-  input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(227,193,122,.14)}
+  input::placeholder{color:#51617a}
+  input:focus{border-color:var(--gold2);box-shadow:inset 0 2px 4px rgba(0,0,0,.5), 0 0 0 3px rgba(227,193,122,.16)}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-  .primary{width:100%;margin-top:22px;border:0;border-radius:14px;padding:16px;
-    font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;
-    background:linear-gradient(135deg,#e3c17a,#c9a35c);color:#14171c;min-height:54px}
-  .primary:active{filter:brightness(.94)}
-  .ghost{width:100%;margin-top:16px;border:1px solid #2a3647;border-radius:14px;padding:14px;
-    font-size:14px;font-family:inherit;cursor:pointer;background:#0d131c;color:#c8d4e4;min-height:50px}
+  .primary{width:100%;margin-top:22px;border:0;border-radius:15px;padding:16px;
+    font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;letter-spacing:-.01em;
+    background:linear-gradient(180deg,#f4d898 0%,#e3c17a 45%,#c9a35c 100%);color:#17130a;min-height:56px;
+    box-shadow:var(--sh-gold);transition:transform .14s, box-shadow .14s, filter .14s}
+  .primary:hover{filter:brightness(1.04);transform:translateY(-1px)}
+  .primary:active{transform:translateY(4px);box-shadow:0 1px 0 #7d5f2c, 0 8px 14px -8px rgba(227,193,122,.4), inset 0 1px 0 rgba(255,255,255,.5)}
+  .ghost{width:100%;margin-top:16px;border:1px solid #2f3f57;border-radius:15px;padding:14px;
+    font-size:14px;font-family:inherit;cursor:pointer;background:linear-gradient(180deg,#172234,#0c121c);color:#cfdaeb;min-height:52px;
+    box-shadow:var(--sh-btn);transition:transform .14s, box-shadow .14s, border-color .14s}
+  .ghost:hover{border-color:#44597a}
+  .ghost:active{transform:translateY(2px);box-shadow:var(--sh-btn-down)}
 
   .designs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
   .des{
-    display:flex;align-items:center;gap:10px;border:1px solid #2a3647;background:#0d131c;
-    color:#c8d4e4;border-radius:12px;padding:12px;font-size:14px;font-family:inherit;
-    cursor:pointer;text-align:left;
+    display:flex;align-items:center;gap:10px;border:1px solid #2f3f57;background:linear-gradient(180deg,#182336 0%,#0c121c 100%);
+    color:#cfdaeb;border-radius:13px;padding:12px;font-size:14px;font-family:inherit;cursor:pointer;text-align:left;
+    box-shadow:var(--sh-btn);transition:transform .14s, box-shadow .14s, border-color .14s, color .14s;
   }
-  .des .sw{width:26px;height:18px;border-radius:5px;flex:none;border:1px solid rgba(255,255,255,.25)}
-  .des[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:rgba(227,193,122,.08)}
+  .des:hover{border-color:#44597a}
+  .des:active{transform:translateY(2px);box-shadow:var(--sh-btn-down)}
+  .des .sw{width:26px;height:18px;border-radius:5px;flex:none;border:1px solid rgba(255,255,255,.3);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 2px 4px rgba(0,0,0,.5)}
+  .des[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:linear-gradient(180deg,rgba(227,193,122,.20),rgba(227,193,122,.05));
+    box-shadow:0 3px 0 #6d5324, 0 10px 18px -8px rgba(227,193,122,.26), inset 0 1px 0 rgba(255,255,255,.16)}
 
   details.more{margin-top:14px;border-top:1px solid #1e2836;padding-top:12px}
   details.more summary{cursor:pointer;font-size:13px;color:var(--mut);list-style:none}
   details.more summary::-webkit-details-marker{display:none}
   details.more summary::before{content:"▸ ";}
   details.more[open] summary::before{content:"▾ ";}
-  details.more .tpls{margin-top:10px}
+  details.more .tpls{margin-top:12px}
 
-  .tpls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tpls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .tpl{
     display:block;text-align:left;padding:0;border:0;background:none;font-family:inherit;cursor:pointer;
-    color:var(--mut);font-size:11px;
+    color:var(--mut);font-size:11px;perspective:700px;
   }
-  .tpl .no{display:inline-block;margin-bottom:4px;letter-spacing:.04em}
+  .tpl .no{display:inline-block;margin-bottom:5px;letter-spacing:.04em}
   .tpl[aria-pressed=true] .no{color:var(--gold);font-weight:700}
-  .tpl .card{outline:2px solid transparent; outline-offset:2px; transition:outline-color .15s}
+  .tpl .card{outline:2px solid transparent; outline-offset:2px; transition:outline-color .15s, transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s}
+  .tpl:hover .card{transform:translateY(-3px) rotateX(5deg)}
   .tpl[aria-pressed=true] .card{outline-color:var(--gold)}
 
   .card{
-    position:relative; width:100%; aspect-ratio:9/5; border-radius:12px; overflow:hidden;
+    position:relative; width:100%; aspect-ratio:9/5; border-radius:14px; overflow:hidden;
     background:var(--bg); color:var(--fg); border:1px solid var(--bd);
-    box-shadow:0 10px 26px rgba(0,0,0,.42); container-type:inline-size;
+    box-shadow:0 1px 0 rgba(255,255,255,.10) inset, 0 -3px 0 rgba(0,0,0,.35) inset, 0 4px 0 #111926, 0 22px 34px -12px rgba(0,0,0,.7);
+    container-type:inline-size;
     user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
   }
-  .tpl .card{border-radius:9px; box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .tpl .card{border-radius:10px; aspect-ratio:9/5;
+    box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 -3px 0 rgba(0,0,0,.4) inset, 0 3px 0 #0b111a, 0 10px 18px -8px rgba(0,0,0,.65)}
+  .tpl .card::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(118deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 36%, rgba(255,255,255,0) 68%, rgba(255,255,255,.08) 100%)}
   .card .inner{position:absolute; inset:0; padding:7cqw 8cqw; display:flex; flex-direction:column}
   .card .co{font-size:3.4cqw; letter-spacing:.14em; font-weight:600; color:var(--accent)}
   .card .nm{font-size:8.4cqw; font-weight:700; line-height:1.06; letter-spacing:-.015em}
@@ -97,6 +122,7 @@
   .card .bot{font-size:3.2cqw; color:var(--sub); letter-spacing:.02em; white-space:nowrap}
   .card .ico{width:7cqw; height:7cqw; display:block}
   .card .logo{display:flex; align-items:center; justify-content:center; flex:none; color:var(--accent)}
+  .card .ph{opacity:.34; font-weight:inherit}
 
   .l0{align-items:center; text-align:center; justify-content:center}
   .l0 .logo{margin-bottom:2.4cqw}
@@ -196,30 +222,85 @@
     user-select:none; -webkit-user-select:none;
   }
 
-  #preview{display:flex; flex-direction:column; gap:12px; align-items:center;
-    user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
-  #preview .card{max-width:430px; margin:0 auto}
-  .cap{font-size:12.5px; color:var(--gold); font-weight:700; letter-spacing:.06em; margin:2px 0 0}
-  .hint{font-size:11px; color:#5d6c80; text-align:center; margin-top:10px; line-height:1.5}
+  /* ── 3D preview stage ── */
+  #preview{display:flex; flex-direction:column; gap:18px; align-items:center;
+    user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; perspective:1200px}
+  .scene{position:relative; width:100%; max-width:430px; margin:0 auto; perspective:1100px; touch-action:pan-y}
+  .card3d{position:relative; width:100%; aspect-ratio:9/5; transform-style:preserve-3d;
+    transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    transition:transform .2s ease-out; will-change:transform}
+  .card3d-inner{position:absolute; inset:0; transform-style:preserve-3d; transition:transform .75s cubic-bezier(.2,.75,.2,1)}
+  .card3d-inner.flipped{transform:rotateY(180deg)}
+  .face{position:absolute; inset:0; border-radius:16px; backface-visibility:hidden; -webkit-backface-visibility:hidden}
+  .face.rear{transform:rotateY(180deg)}
+  .face .card{position:absolute; inset:0; aspect-ratio:auto; border-radius:16px;
+    box-shadow:0 1px 0 rgba(255,255,255,.16) inset, 0 -1px 0 rgba(255,255,255,.05) inset, 0 -2px 0 rgba(0,0,0,.4) inset,
+      0 3px 0 #1d2736, 0 6px 0 #121a26, 0 9px 0 #0b1119,
+      0 30px 44px -12px rgba(0,0,0,.75), 0 52px 70px -30px rgba(0,0,0,.6)}
+  .face .card .sheen{position:absolute; inset:-20%; pointer-events:none; border-radius:inherit;
+    background:linear-gradient(115deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.07) 22%, rgba(255,255,255,0) 42%, rgba(255,255,255,0) 66%, rgba(255,255,255,.10) 100%);
+    mix-blend-mode:screen; opacity:.85; transform:translateX(calc(var(--mx,0) * 26px)) rotate(calc(var(--mx,0) * 5deg)); transition:transform .2s ease-out}
+  .prow{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; max-width:430px; margin:12px auto 0}
+  .cap{font-size:12.5px; color:var(--gold); font-weight:700; letter-spacing:.06em; margin:0}
+  .flipbtn{display:inline-flex; align-items:center; gap:6px; border:1px solid #33435c;
+    background:linear-gradient(180deg,#1a2537,#0d1420); color:#e9eef7; font-family:inherit; font-size:12.5px; font-weight:700;
+    padding:8px 14px; border-radius:999px; cursor:pointer; line-height:1;
+    box-shadow:0 3px 0 #05080e, 0 10px 16px -8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.10);
+    transition:transform .14s, box-shadow .14s, border-color .14s, color .14s}
+  .flipbtn svg{width:14px; height:14px; transition:transform .5s cubic-bezier(.2,.75,.2,1)}
+  .flipbtn:hover{border-color:var(--gold2); color:var(--gold); transform:translateY(-1px)}
+  .flipbtn:active{transform:translateY(2px); box-shadow:0 1px 0 #05080e, 0 6px 12px -8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06)}
+  .flipbtn[aria-pressed=true] svg{transform:rotate(180deg)}
+  .hint{font-size:11.5px; color:#6c7d94; text-align:center; margin-top:14px; line-height:1.5}
   .cur{font-size:12px;color:var(--gold);margin:0 0 8px}
+
+  /* ── scrap shake + warning overlay ── */
+  @keyframes scrapShake{
+    0%{transform:scale(1) translate(0,0) rotate(0deg)}
+    12%{transform:scale(1.10) translate(-10px,-4px) rotate(-1.6deg)}
+    26%{transform:scale(1.15) translate(10px,4px) rotate(1.6deg)}
+    42%{transform:scale(1.10) translate(-8px,2px) rotate(-1.2deg)}
+    58%{transform:scale(1.06) translate(6px,-2px) rotate(.8deg)}
+    76%{transform:scale(1.03) translate(-3px,1px) rotate(-.3deg)}
+    100%{transform:scale(1) translate(0,0) rotate(0deg)}
+  }
+  #preview.scrap-shake .scene{animation:scrapShake .62s cubic-bezier(.36,.07,.19,.97) both}
+  #preview.scrap-shake .face{filter:drop-shadow(0 0 14px rgba(255,138,122,.8))}
+  .tpls.scrap-shake{animation:scrapShake .62s cubic-bezier(.36,.07,.19,.97) both}
+  .scrapwarn{position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:24px;
+    pointer-events:none; opacity:0; transition:opacity .18s ease}
+  .scrapwarn.on{opacity:1}
+  .scrapwarn .sw-box{display:flex; flex-direction:column; gap:6px; align-items:center; text-align:center; max-width:330px;
+    padding:18px 22px 17px; border-radius:18px;
+    background:linear-gradient(180deg,#2c1621,#160b10); border:1px solid rgba(255,138,122,.6); color:#ffe9e4;
+    box-shadow:0 6px 0 #0a0508, 0 26px 46px -12px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.14);
+    transform:translateY(12px) scale(.92); transition:transform .24s cubic-bezier(.2,1.3,.4,1)}
+  .scrapwarn.on .sw-box{transform:none}
+  .scrapwarn .sw-ico{font-size:20px; line-height:1}
+  .scrapwarn b{font-size:15.5px; font-weight:800; letter-spacing:-.02em}
+  .scrapwarn span{font-size:12.5px; color:#d8a9a0; line-height:1.5; word-break:keep-all}
 
   /* ── 명함딸깍 헤더 · 체험 횟수 · 모달 ── */
   .barleft{display:flex;align-items:center;gap:4px;min-width:0}
   .brand{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:-.03em;color:var(--gold);padding:8px 4px;white-space:nowrap;line-height:1}
-  .brand i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block;flex:none}
+  .brand i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block;flex:none;box-shadow:0 0 0 3px rgba(227,193,122,.18)}
   .barright{display:flex;align-items:center;gap:8px;margin-left:auto}
   .barright .stepno{margin-left:0}
-  .uses{display:inline-flex;align-items:center;gap:2px;height:30px;padding:0 11px;border-radius:999px;border:1px solid #2a3647;background:#0d131c;color:#c8d4e4;font-size:11.5px;font-weight:700;font-family:inherit;letter-spacing:0;white-space:nowrap;cursor:default;line-height:1}
+  .uses{display:inline-flex;align-items:center;gap:2px;height:32px;padding:0 12px;border-radius:999px;border:1px solid #2f3f57;
+    background:linear-gradient(180deg,#182336,#0c121c);color:#cfdaeb;font-size:11.5px;font-weight:700;font-family:inherit;letter-spacing:0;white-space:nowrap;cursor:default;line-height:1;
+    box-shadow:0 2px 0 #05080e, 0 8px 14px -8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08)}
   .uses b{color:var(--gold);font-weight:800;font-size:12.5px;margin:0 2px}
-  .uses.zero b{color:#ff8a7a}
-  .uses.can{cursor:pointer;border-color:rgba(227,193,122,.55);color:var(--gold);background:rgba(227,193,122,.08)}
-  .uses.can:active{background:rgba(227,193,122,.16)}
+  .uses.zero b{color:var(--red)}
+  .uses.can{cursor:pointer;border-color:rgba(227,193,122,.55);color:var(--gold);background:linear-gradient(180deg,rgba(227,193,122,.18),rgba(227,193,122,.05))}
+  .uses.can:active{transform:translateY(1px)}
   .step3use{margin:10px 0 0;text-align:center;font-size:12px;color:var(--mut);line-height:1.5}
 
-  .mbk{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:14px;background:rgba(4,7,11,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .2s ease}
+  .mbk{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:14px;background:rgba(4,7,11,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .2s ease}
   .mbk[hidden]{display:none}
   .mbk.on{opacity:1}
-  .mbox{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 28px);overflow-y:auto;background:linear-gradient(180deg,#121a26,#0e141e);border:1px solid #2a3647;border-radius:22px;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 30px 70px rgba(0,0,0,.55);transform:translateY(18px) scale(.98);transition:transform .24s cubic-bezier(.2,.9,.2,1)}
+  .mbox{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 28px);overflow-y:auto;background:linear-gradient(180deg,#141d2d,#0d131e);border:1px solid #2f3f57;border-radius:22px;padding:22px 20px calc(18px + env(safe-area-inset-bottom));
+    box-shadow:0 1px 0 rgba(255,255,255,.10) inset, 0 6px 0 #060a12, 0 30px 70px rgba(0,0,0,.6);
+    transform:translateY(18px) scale(.98);transition:transform .24s cubic-bezier(.2,.9,.2,1)}
   .mbk.on .mbox{transform:none}
   @media (min-width:560px){ .mbk{align-items:center} .mbox{border-radius:24px;padding:26px 24px 22px} }
   .m-e{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(227,193,122,.35);background:rgba(227,193,122,.08);padding:4px 10px;border-radius:999px;line-height:1.3}
@@ -229,24 +310,30 @@
   .mform{margin-top:14px}
   .mfield{display:block;margin-top:10px}
   .mfield .mlabel{display:block;font-size:11.5px;color:var(--mut);margin:0 0 5px;letter-spacing:.02em}
-  .mfield input{width:100%;background:#0c121a;border:1px solid #263141;border-radius:12px;padding:12px 14px;color:#fff;font-size:16px;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
-  .mfield input::placeholder{color:#4d5c70}
-  .mfield input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(227,193,122,.14)}
-  .merr{margin:10px 0 0;font-size:12.5px;color:#ff8a7a;line-height:1.5;text-align:left}
+  .mfield input{width:100%;background:linear-gradient(180deg,#0a1018,#0d141e);border:1px solid #2a3850;border-radius:12px;padding:12px 14px;color:#fff;font-size:16px;font-family:inherit;outline:none;box-shadow:inset 0 2px 4px rgba(0,0,0,.55);transition:border-color .15s,box-shadow .15s}
+  .mfield input::placeholder{color:#51617a}
+  .mfield input:focus{border-color:var(--gold2);box-shadow:inset 0 2px 4px rgba(0,0,0,.5), 0 0 0 3px rgba(227,193,122,.16)}
+  .merr{margin:10px 0 0;font-size:12.5px;color:var(--red);line-height:1.5;text-align:left}
   .m-note{margin:12px 0 0;font-size:11.5px;line-height:1.6;color:#6f7e93}
-  .mrow{display:grid;gap:8px;margin-top:16px}
-  .mbtn{width:100%;min-height:50px;border-radius:14px;border:0;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;letter-spacing:-.01em}
-  .mbtn.gold{background:linear-gradient(135deg,#e3c17a,#c9a35c);color:#14171c}
-  .mbtn.line{background:#0d131c;border:1px solid #2a3647;color:#c8d4e4;font-weight:700}
-  .mbtn.text{background:none;border:0;color:#7f8ea3;font-weight:700;min-height:42px;font-size:13.5px}
-  .mbtn:active{filter:brightness(.94)}
-  .m-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid #263141;background:#0d131c;color:#9fb0c4;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;line-height:1}
-  .m-close:active{background:#16202d}
+  .mrow{display:grid;gap:9px;margin-top:16px}
+  .mbtn{width:100%;min-height:52px;border-radius:14px;border:0;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;letter-spacing:-.01em;transition:transform .14s, box-shadow .14s, filter .14s}
+  .mbtn.gold{background:linear-gradient(180deg,#f4d898 0%,#e3c17a 45%,#c9a35c 100%);color:#17130a;
+    box-shadow:0 4px 0 #7d5f2c, 0 14px 22px -10px rgba(227,193,122,.4), inset 0 1px 0 rgba(255,255,255,.6)}
+  .mbtn.gold:active{transform:translateY(3px);box-shadow:0 1px 0 #7d5f2c, 0 6px 12px -8px rgba(227,193,122,.35), inset 0 1px 0 rgba(255,255,255,.45)}
+  .mbtn.line{background:linear-gradient(180deg,#182336,#0c121c);border:1px solid #2f3f57;color:#cfdaeb;font-weight:700;box-shadow:var(--sh-btn)}
+  .mbtn.line:active{transform:translateY(2px);box-shadow:var(--sh-btn-down)}
+  .mbtn.text{background:none;border:0;color:#7f8ea3;font-weight:700;min-height:42px;font-size:13.5px;box-shadow:none}
+  .m-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid #2e3d54;background:linear-gradient(180deg,#182336,#0c121c);color:#9fb0c4;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;line-height:1;box-shadow:0 2px 0 #05080e}
+  .m-close:active{transform:translateY(1px)}
 
   .sfoot{margin-top:26px;padding-top:16px;border-top:1px solid #1e2836;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;font-size:11.5px;color:#6f7e93;line-height:1.6}
   .sfoot a{color:#c8d4e4;text-decoration:none;font-weight:600}
   .sfoot a:hover{text-decoration:underline}
   .sfoot .tohome{color:var(--gold)}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
 </style>
 </head>
 <body>
@@ -264,7 +351,7 @@
 
 <section class="step on" id="step1">
   <h1>업태를 골라 주세요</h1>
-  <p class="lead">어떤 업태의 명함인가요?</p>
+  <p class="lead">가게 업종에 맞는 캐릭터로 디자인이 바뀝니다.</p>
   <div class="picks" id="taxes" role="group" aria-label="업태 선택"></div>
 </section>
 
@@ -276,66 +363,66 @@
 
 <section class="step" id="step3">
   <h1>가게 정보를 넣어 주세요</h1>
-  <p class="lead">넣으면 샘플에 바로 반영돼요.</p>
+  <p class="lead">넣은 내용이 샘플 명함에 바로 반영돼요.</p>
 
   <label class="label" for="f-co">상호</label>
-  <input id="f-co" type="text" maxlength="24" value="한빛광고" placeholder="예: 한빛광고" autocomplete="organization">
+  <input id="f-co" type="text" maxlength="24" value="" autocomplete="organization">
 
   <div class="row2">
     <div>
       <label class="label" for="f-name">이름</label>
-      <input id="f-name" type="text" maxlength="16" value="홍길동" placeholder="예: 홍길동">
+      <input id="f-name" type="text" maxlength="16" value="">
     </div>
     <div>
       <label class="label" for="f-en">영문 이름</label>
-      <input id="f-en" type="text" maxlength="28" value="HONG GILDONG" placeholder="예: HONG GILDONG">
+      <input id="f-en" type="text" maxlength="28" value="">
     </div>
   </div>
 
   <div class="row2">
     <div>
       <label class="label" for="f-tel">연락처</label>
-      <input id="f-tel" type="tel" maxlength="20" value="02-1234-5678" placeholder="가게 전화">
+      <input id="f-tel" type="tel" maxlength="20" value="">
     </div>
     <div>
       <label class="label" for="f-mobile">휴대폰</label>
-      <input id="f-mobile" type="tel" maxlength="20" value="010-1234-5678" placeholder="010-0000-0000">
+      <input id="f-mobile" type="tel" maxlength="20" value="">
     </div>
   </div>
 
   <label class="label" for="f-email">이메일</label>
-  <input id="f-email" type="email" maxlength="60" value="hello@example.com" placeholder="example@example.com">
+  <input id="f-email" type="email" maxlength="60" value="">
 
   <div class="row2">
     <div>
       <label class="label" for="f-title">직책</label>
-      <input id="f-title" type="text" maxlength="16" value="" placeholder="예: 대표, 원장">
+      <input id="f-title" type="text" maxlength="16" value="">
     </div>
     <div>
       <label class="label" for="f-tag">한 줄 소개</label>
-      <input id="f-tag" type="text" maxlength="30" value="" placeholder="예: 반려동물 전문">
+      <input id="f-tag" type="text" maxlength="30" value="">
     </div>
   </div>
 
   <div class="row2">
     <div>
       <label class="label" for="f-kakao">카카오톡 ID</label>
-      <input id="f-kakao" type="text" maxlength="24" value="" placeholder="예: kakao_id">
+      <input id="f-kakao" type="text" maxlength="24" value="">
     </div>
     <div>
       <label class="label" for="f-insta">인스타그램</label>
-      <input id="f-insta" type="text" maxlength="30" value="" placeholder="예: @my_shop">
+      <input id="f-insta" type="text" maxlength="30" value="">
     </div>
   </div>
 
   <label class="label" for="f-web">홈페이지</label>
-  <input id="f-web" type="text" maxlength="60" value="" placeholder="예: naver.me/xxxx">
+  <input id="f-web" type="text" maxlength="60" value="">
 
   <label class="label" for="f-addr">주소</label>
-  <input id="f-addr" type="text" maxlength="80" value="서울 강남구 테헤란로 123" placeholder="예: 서울 강남구 테헤란로 123">
+  <input id="f-addr" type="text" maxlength="80" value="">
 
   <button class="primary" id="toPreview" type="button">샘플 보기</button>
-  <p class="step3use" id="step3Use">남은 체험 1회 · 샘플 보기를 누르면 1회가 사용돼요.</p>
+  <p class="step3use" id="step3Use">남은 체험 1회 · 누르면 1회가 사용돼요.</p>
 </section>
 
 <section class="step" id="step4">
@@ -345,11 +432,10 @@
   <div class="designs" id="styles" role="group" aria-label="스타일 선택"></div>
   <div class="designs" id="designs" role="group" aria-label="밝기 선택"></div>
   <div id="preview" aria-live="polite"></div>
-  <p class="hint">가운데 흐린 ‘샘플용’ 글씨는 실제 인쇄물에는 빠집니다.<br>화면 캡처(사진)는 막을 수 없으니 ‘샘플용’ 글씨로 구분됩니다.</p>
+  <p class="hint">‘샘플용’ 표시는 실제 인쇄물에서 빠집니다.</p>
 
   <details class="more">
     <summary>다른 디자인 18개 보기</summary>
-    <div class="cur" id="curTpl"></div>
     <div class="tpls" id="tpls" role="group" aria-label="템플릿 선택"></div>
   </details>
 
@@ -358,7 +444,7 @@
 
 <footer class="sfoot">
   <span>명함딸깍 · 명함·현수막·배너·전단지·스티커</span>
-  <span>문의·주문 <a href="tel:01050412416">010-5041-2416</a></span>
+  <span>문의·주문 <a href="tel:16881825">1688-1825</a></span>
   <a class="tohome" href="../">← 홈으로</a>
 </footer>
 
@@ -368,24 +454,24 @@
     <button class="m-close" id="sgClose" type="button" aria-label="닫기">✕</button>
     <span class="m-e" id="sgEyebrow">체험 1회 완료</span>
     <h2 id="sgTitle">한 번 더 볼 수 있게, 이름·주소·연락처만.</h2>
-    <p class="m-sub" id="sgSub">지금 가입하면 체험 횟수가 <b>총 3회</b>가 돼요. (남은 체험 2회 추가 · 비밀번호 없음)</p>
+    <p class="m-sub" id="sgSub">가입하면 체험 횟수가 <b>총 3회</b>가 돼요.</p>
     <form class="mform" id="sgForm" novalidate autocomplete="on">
       <label class="mfield"><span class="mlabel">이름</span>
-        <input id="sgName" type="text" maxlength="20" placeholder="예: 홍길동" autocomplete="name" required>
+        <input id="sgName" type="text" maxlength="20" autocomplete="name" required>
       </label>
       <label class="mfield"><span class="mlabel">주소</span>
-        <input id="sgAddr" type="text" maxlength="80" placeholder="예: 충청남도 서산시 인지면 무학로 1742" autocomplete="street-address" required>
+        <input id="sgAddr" type="text" maxlength="80" autocomplete="street-address" required>
       </label>
       <label class="mfield"><span class="mlabel">연락처 (휴대폰)</span>
-        <input id="sgPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel" required>
+        <input id="sgPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required>
       </label>
       <p class="merr" id="sgErr" role="alert" hidden></p>
       <div class="mrow">
-        <button class="mbtn gold" type="submit" id="sgSubmit">가입하고 2회 더 체험하기</button>
+        <button class="mbtn gold" type="submit" id="sgSubmit">가입하고 계속하기</button>
         <button class="mbtn text" type="button" id="sgLater">다음에 할게요</button>
       </div>
     </form>
-    <p class="m-note">입력한 이름·주소·연락처는 이 기기(브라우저)에만 저장돼요. 비밀번호는 없습니다.</p>
+    <p class="m-note">입력한 정보는 이 기기(브라우저)에만 저장돼요.</p>
   </div>
 </div>
 
@@ -395,12 +481,21 @@
     <button class="m-close" id="endClose" type="button" aria-label="닫기">✕</button>
     <span class="m-e">체험 3회 사용 완료</span>
     <h2 id="endTitle">체험 횟수를 다 썼어요</h2>
-    <p class="m-sub" id="endSub">명함 제작 문의는 전화 <b>010-5041-2416</b> / 문자로 연락 주세요.</p>
+    <p class="m-sub" id="endSub">명함 제작 문의는 전화나 문자로 연락 주세요.</p>
     <div class="mrow">
-      <a class="mbtn gold" href="tel:01050412416">010-5041-2416 전화하기</a>
-      <a class="mbtn line" href="sms:01050412416">문자 보내기</a>
+      <a class="mbtn gold" href="tel:16881825">1688-1825 전화하기</a>
+      <a class="mbtn line" href="sms:16881825">문자 보내기</a>
       <button class="mbtn text" type="button" id="endLater">닫고 마지막 샘플 보기</button>
     </div>
+  </div>
+</div>
+
+<!-- 스크랩 경고 오버레이 -->
+<div class="scrapwarn" id="scrapWarn" role="alert" aria-live="assertive" aria-hidden="true">
+  <div class="sw-box">
+    <span class="sw-ico" aria-hidden="true">⚠</span>
+    <b>스크랩·캡처가 제한된 샘플입니다</b>
+    <span>샘플 화면은 복사·저장할 수 없어요.</span>
   </div>
 </div>
 
@@ -494,7 +589,6 @@
   function curTax(){ return TAX[state.tax]; }
   function curItem(){ return curTax().items[state.item]; }
 
-  var DEF = {co:'한빛광고', name:'홍길동', en:'HONG GILDONG', tel:'02-1234-5678', mobile:'010-1234-5678', email:'hello@example.com', addr:'서울 강남구 테헤란로 123'};
   function clean(v){ return String(v||'').replace(/^\s*예\s*:\s*/, '').trim(); }
   function fmtPhone(v){
     var d = String(v||'').replace(/[^0-9]/g, '');
@@ -510,20 +604,24 @@
     if(d.length === 9) return d.slice(0,2) + '-' + d.slice(2,5) + '-' + d.slice(5);
     return d;
   }
+  function ph(v, label){
+    v = (v == null ? '' : String(v)).trim();
+    return v ? esc(v) : '<span class="ph">' + esc(label) + '</span>';
+  }
   function data(){
     return {
-      co: clean($('f-co').value) || DEF.co,
-      name: clean($('f-name').value) || DEF.name,
-      en: clean($('f-en').value) || DEF.en,
-      tel: fmtPhone(clean($('f-tel').value)) || DEF.tel,
-      mobile: fmtPhone(clean($('f-mobile').value)) || DEF.mobile,
-      email: clean($('f-email').value) || DEF.email,
+      co: clean($('f-co').value),
+      name: clean($('f-name').value),
+      en: clean($('f-en').value),
+      tel: fmtPhone(clean($('f-tel').value)),
+      mobile: fmtPhone(clean($('f-mobile').value)),
+      email: clean($('f-email').value),
       title: clean($('f-title').value),
       tag: clean($('f-tag').value),
       kakao: clean($('f-kakao').value),
       insta: clean($('f-insta').value),
       web: clean($('f-web').value),
-      addr: clean($('f-addr').value) || DEF.addr
+      addr: clean($('f-addr').value)
     };
   }
   function palName(v){ return v===0 ? 'A' : (v===1 ? 'B' : 'C'); }
@@ -540,50 +638,50 @@
     if(t.layout===0){
       inner = '<div class="inner l0">'
         + '<div class="logo">'+svg+'</div>'
-        + '<div class="nm">'+esc(d.name)+'</div>'
-        + '<div class="en">'+esc(d.en)+'</div>'
+        + '<div class="nm">'+ph(d.name,'이름')+'</div>'
+        + '<div class="en">'+ph(d.en,'영문 이름')+'</div>'
         + tt
         + '<div class="rule"></div>'
-        + '<div class="bot">'+esc(d.co)+' · '+esc(d.mobile)+'</div></div>';
+        + '<div class="bot">'+ph(d.co,'상호')+' · '+ph(d.mobile,'휴대폰')+'</div></div>';
     } else if(t.layout===1){
       inner = '<div class="l1wrap"><div class="split"><div class="logo">'+svg+'</div></div>'
         + '<div class="inner l1">'
-        + '<div class="co">'+esc(d.co)+'</div>'
-        + '<div><div class="nm">'+esc(d.name)+'</div><div class="en">'+esc(d.en)+'</div>'+tt+'</div>'
-        + '<div class="bot">'+esc(d.mobile)+'</div></div></div>';
+        + '<div class="co">'+ph(d.co,'상호')+'</div>'
+        + '<div><div class="nm">'+ph(d.name,'이름')+'</div><div class="en">'+ph(d.en,'영문 이름')+'</div>'+tt+'</div>'
+        + '<div class="bot">'+ph(d.mobile,'휴대폰')+'</div></div></div>';
     } else if(t.layout===2){
       inner = '<div class="inner l2">'
-        + '<div class="trow"><div class="co">'+esc(d.co)+(d.title?' · '+esc(d.title):'')+'</div><div class="logo">'+svg+'</div></div>'
-        + '<div class="bigtypo">'+esc(d.name)+'</div>'
-        + '<div class="trow"><span class="bot">'+esc(d.tel)+'</span><span class="bot addr">'+esc(d.addr)+'</span></div></div>';
+        + '<div class="trow"><div class="co">'+ph(d.co,'상호')+(d.title?' · '+esc(d.title):'')+'</div><div class="logo">'+svg+'</div></div>'
+        + '<div class="bigtypo">'+ph(d.name,'이름')+'</div>'
+        + '<div class="trow"><span class="bot">'+ph(d.tel,'연락처')+'</span><span class="bot addr">'+ph(d.addr,'주소')+'</span></div></div>';
     } else if(t.layout===3){
       inner = '<div class="inner l3">'
         + '<div class="emb">'+svg+'</div>'
-        + '<div class="nm">'+esc(d.name)+'</div>'
-        + '<div class="en">'+esc(d.en)+'</div>'
+        + '<div class="nm">'+ph(d.name,'이름')+'</div>'
+        + '<div class="en">'+ph(d.en,'영문 이름')+'</div>'
         + tt
-        + '<div class="bot">'+esc(d.co)+'</div></div>';
+        + '<div class="bot">'+ph(d.co,'상호')+'</div></div>';
     } else if(t.layout===4){
       inner = '<div class="inner l4">'
         + '<div class="geo"></div>'
-        + '<div class="trow"><div class="co">'+esc(d.co)+(d.title?' · '+esc(d.title):'')+'</div><div class="logo">'+svg+'</div></div>'
-        + '<div><div class="nm">'+esc(d.name)+'</div><div class="en">'+esc(d.en)+'</div></div>'
-        + '<div class="bot">'+esc(d.tel)+'</div></div>';
+        + '<div class="trow"><div class="co">'+ph(d.co,'상호')+(d.title?' · '+esc(d.title):'')+'</div><div class="logo">'+svg+'</div></div>'
+        + '<div><div class="nm">'+ph(d.name,'이름')+'</div><div class="en">'+ph(d.en,'영문 이름')+'</div></div>'
+        + '<div class="bot">'+ph(d.tel,'연락처')+'</div></div>';
     } else {
       var ch = CHARS[it.n];
       var cw = '<div class="charwrap">' + (ch ? '<img class="char" src="'+ch+'" alt="">' : svg) + '</div>';
       if(state.ill === 1){
         inner = '<div class="inner l5b">' + cw
-          + '<div class="txt"><div class="nm">'+esc(d.name)+'</div><div class="en">'+esc(d.en)+'</div>'+tt
-          + '<div class="ct">'+esc(d.co)+'<br>'+esc(d.mobile)+'</div></div></div>';
+          + '<div class="txt"><div class="nm">'+ph(d.name,'이름')+'</div><div class="en">'+ph(d.en,'영문 이름')+'</div>'+tt
+          + '<div class="ct">'+ph(d.co,'상호')+'<br>'+ph(d.mobile,'휴대폰')+'</div></div></div>';
       } else if(state.ill === 2){
         inner = '<div class="inner l5c">' + cw
-          + '<div class="txt"><div class="nm">'+esc(d.name)+'</div><div class="en">'+esc(d.en)+'</div>'+tt
-          + '<div class="ct">'+esc(d.co)+'<br>'+esc(d.mobile)+'</div></div></div>';
+          + '<div class="txt"><div class="nm">'+ph(d.name,'이름')+'</div><div class="en">'+ph(d.en,'영문 이름')+'</div>'+tt
+          + '<div class="ct">'+ph(d.co,'상호')+'<br>'+ph(d.mobile,'휴대폰')+'</div></div></div>';
       } else {
         inner = '<div class="inner l5">' + cw
-          + '<div class="nm">'+esc(d.name)+'</div><div class="en">'+esc(d.en)+'</div>'+tt+''
-          + '<div class="ct">'+esc(d.co)+' · '+esc(d.mobile)+'</div></div>';
+          + '<div class="nm">'+ph(d.name,'이름')+'</div><div class="en">'+ph(d.en,'영문 이름')+'</div>'+tt+''
+          + '<div class="ct">'+ph(d.co,'상호')+' · '+ph(d.mobile,'휴대폰')+'</div></div>';
       }
     }
     return inner + '<div class="wm" aria-hidden="true">샘플용</div>';
@@ -594,28 +692,28 @@
     var ch = CHARS[it.n];
     function cell(k, v){ return v ? '<div class="bcell"><span class="k">'+k+'</span>'+esc(v)+'</div>' : ''; }
     var cells = cell('TEL', d.tel) + cell('HP', d.mobile) + cell('MAIL', d.email) + cell('KAKAO', d.kakao) + cell('INSTA', d.insta) + cell('WEB', d.web);
-    var nameRow = esc(d.name) + (d.title ? ' <span class="bt">'+esc(d.title)+'</span>' : '');
+    var nameRow = ph(d.name,'이름') + (d.title ? ' <span class="bt">'+esc(d.title)+'</span>' : '');
     var html;
     if(t.layout === 5){
       html = '<div class="bk2">'
-        + '<div class="bco">'+esc(d.co)+'</div>'
+        + '<div class="bco">'+ph(d.co,'상호')+'</div>'
         + '<div class="bname">'+nameRow+'</div>'
         + (d.tag ? '<div class="btag">'+esc(d.tag)+'</div>' : '')
         + '<div class="bgrid">'+cells+'</div>'
-        + '<div class="baddr">'+esc(d.addr)+'</div>'
+        + '<div class="baddr">'+ph(d.addr,'주소')+'</div>'
         + '<div class="bchar">'+(ch ? '<img src="'+ch+'" alt="">' : svg)+'</div>'
         + '</div>';
     } else {
       var center = (t.layout===0 || t.layout===3);
       var head = center
-        ? '<div class="logo small">'+svg+'</div><div class="bco">'+esc(d.co)+'</div><div class="bline"></div>'
-        : '<div class="brow"><div class="bco">'+esc(d.co)+'</div><div class="logo small">'+svg+'</div></div>';
+        ? '<div class="logo small">'+svg+'</div><div class="bco">'+ph(d.co,'상호')+'</div><div class="bline"></div>'
+        : '<div class="brow"><div class="bco">'+ph(d.co,'상호')+'</div><div class="logo small">'+svg+'</div></div>';
       html = '<div class="bk'+(center?' center':'')+'">'
         + head
         + '<div class="brow2">'+nameRow+'</div>'
         + (d.tag ? '<div class="btag">'+esc(d.tag)+'</div>' : '')
         + '<div class="bgrid">'+cells+'</div>'
-        + '<div class="baddr">'+esc(d.addr)+'</div>'
+        + '<div class="baddr">'+ph(d.addr,'주소')+'</div>'
         + '</div>';
     }
     return html + '<div class="wm" aria-hidden="true">샘플용</div>';
@@ -630,7 +728,7 @@
     $('items').innerHTML = curTax().items.map(function(x, i){
       return '<button type="button" class="pick item" data-i="'+i+'" aria-pressed="'+(i===state.item)+'"><span class="e">'+x.e+'</span>'+esc(x.n)+'</button>';
     }).join('');
-    $('step2Lead').textContent = curTax().e + ' ' + curTax().name + ' 안에서 고르세요.';
+    $('step2Lead').textContent = curTax().e + ' ' + curTax().name + ' · ' + curTax().items.length + '종목';
   }
   function renderDesigns(){
     if(Math.floor(state.tpl/3) === 5){
@@ -658,16 +756,61 @@
         + '</button>';
     }
     $('tpls').innerHTML = html;
-    $('curTpl').textContent = curTax().name + ' › ' + curItem().n + ' · ' + String(state.tpl+1).padStart(2,'0') + ' ' + LAYOUT_NAME[Math.floor(state.tpl/3)] + ' ' + palName(state.tpl%3);
+  }
+  function cardFaceHTML(t, d, which){
+    var html = which === 'front' ? frontHTML(t, d) : backHTML(t, d);
+    return '<div class="card" style="'+vars(t.pal)+'">' + html + '<span class="sheen" aria-hidden="true"></span></div>';
+  }
+  function sceneHTML(t, d, idx, startsFlipped){
+    var fl = startsFlipped ? ' flipped' : '';
+    var label = startsFlipped ? '뒷면' : '앞면';
+    var press = startsFlipped ? 'true' : 'false';
+    return '<div class="scene" data-idx="'+idx+'">'
+      + '<div class="card3d">'
+      +   '<div class="card3d-inner'+fl+'">'
+      +     '<div class="face front">'+cardFaceHTML(t, d, 'front')+'</div>'
+      +     '<div class="face rear">'+cardFaceHTML(t, d, 'back')+'</div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="prow"><span class="cap">'+label+'</span>'
+      + '<button type="button" class="flipbtn" aria-pressed="'+press+'" aria-label="앞뒤 뒤집기">'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2"/><path d="M21 4v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M3 20v-5h5"/></svg>'
+      + '뒤집기</button></div>'
+      + '</div>';
+  }
+  function bindScenes(){
+    var scenes = $('preview').querySelectorAll('.scene');
+    for(var i=0;i<scenes.length;i++){
+      (function(sc){
+        var c3 = sc.querySelector('.card3d');
+        if(!c3) return;
+        function move(e){
+          var r = sc.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - .5;
+          var y = (e.clientY - r.top) / r.height - .5;
+          c3.style.setProperty('--ry', (x * 22).toFixed(1) + 'deg');
+          c3.style.setProperty('--rx', (-y * 16).toFixed(1) + 'deg');
+          sc.style.setProperty('--mx', x.toFixed(3));
+        }
+        function leave(){
+          c3.style.setProperty('--ry', '0deg');
+          c3.style.setProperty('--rx', '0deg');
+          sc.style.setProperty('--mx', '0');
+        }
+        sc.addEventListener('pointermove', move, {passive:true});
+        sc.addEventListener('pointerleave', leave);
+        sc.addEventListener('pointerup', function(){ setTimeout(leave, 500); });
+        sc.addEventListener('pointercancel', leave);
+      })(scenes[i]);
+    }
   }
   function renderPreview(){
     var t = tplOf(state.tpl), d = data();
     $('preview').innerHTML =
-      '<div class="card" style="'+vars(t.pal)+'">'+frontHTML(t,d)+'</div>'
-      + '<div class="cap">앞</div>'
-      + '<div class="card" style="'+vars(t.pal)+'">'+backHTML(t,d)+'</div>'
-      + '<div class="cap">뒤</div>';
-    $('step4Lead').textContent = curTax().name + ' › ' + curItem().n + ' · ' + String(state.tpl+1).padStart(2,'0') + ' ' + LAYOUT_NAME[Math.floor(state.tpl/3)];
+      sceneHTML(t, d, 0, false)
+      + sceneHTML(t, d, 1, true);
+    $('step4Lead').textContent = curTax().name + ' › ' + curItem().n;
+    bindScenes();
   }
   function renderStyles(){
     var opts = [{n:'일러스트', l:5}, {n:'미니멀', l:0}, {n:'고급', l:3}];
@@ -691,19 +834,21 @@
   var FIELDS = ['f-co','f-name','f-en','f-tel','f-mobile','f-email','f-title','f-tag','f-kakao','f-insta','f-web','f-addr'];
   function save(){
     try{
-      var o = {step:state.step, tax:state.tax, item:state.item, tpl:state.tpl, ill:state.ill};
+      var o = {v:2, step:state.step, tax:state.tax, item:state.item, tpl:state.tpl, ill:state.ill};
       FIELDS.forEach(function(id){ o[id] = $(id).value; });
       sessionStorage.setItem('cardSampleDraft', JSON.stringify(o));
     }catch(e){}
   }
   try{
     var sv = JSON.parse(sessionStorage.getItem('cardSampleDraft') || '{}');
-    if(typeof sv.tax === 'number') state.tax = Math.min(TAX.length-1, Math.max(0, sv.tax));
-    if(typeof sv.item === 'number') state.item = Math.min(TAX[state.tax].items.length-1, Math.max(0, sv.item));
-    if(typeof sv.tpl === 'number') state.tpl = Math.min(17, Math.max(0, sv.tpl));
-    if(typeof sv.step === 'number') state.step = Math.min(4, Math.max(1, sv.step));
-    if(typeof sv.ill === 'number') state.ill = Math.min(2, Math.max(0, sv.ill));
-    FIELDS.forEach(function(id){ if(typeof sv[id] === 'string') $(id).value = sv[id]; });
+    if(sv && sv.v === 2){
+      if(typeof sv.tax === 'number') state.tax = Math.min(TAX.length-1, Math.max(0, sv.tax));
+      if(typeof sv.item === 'number') state.item = Math.min(TAX[state.tax].items.length-1, Math.max(0, sv.item));
+      if(typeof sv.tpl === 'number') state.tpl = Math.min(17, Math.max(0, sv.tpl));
+      if(typeof sv.step === 'number') state.step = Math.min(4, Math.max(1, sv.step));
+      if(typeof sv.ill === 'number') state.ill = Math.min(2, Math.max(0, sv.ill));
+      FIELDS.forEach(function(id){ if(typeof sv[id] === 'string') $(id).value = sv[id]; });
+    }
   }catch(e){}
 
   renderAll();
@@ -725,6 +870,17 @@
     if(des){ var v = +des.getAttribute('data-v'); state.tpl = Math.floor(state.tpl/3)*3 + v; renderDesigns(); renderTpls(); renderPreview(); save(); return; }
     var tp = t.closest('.tpl');
     if(tp){ state.tpl = +tp.getAttribute('data-i'); renderDesigns(); renderTpls(); renderPreview(); save(); return; }
+    var fb = t.closest('.flipbtn');
+    if(fb){
+      var sc = fb.closest('.scene'), inn = sc && sc.querySelector('.card3d-inner');
+      if(inn){
+        var fl = inn.classList.toggle('flipped');
+        fb.setAttribute('aria-pressed', fl ? 'true' : 'false');
+        var cap = sc.querySelector('.cap');
+        if(cap) cap.textContent = fl ? '뒷면' : '앞면';
+      }
+      return;
+    }
     if(t.closest('#backBtn')){
       state.step = Math.max(1, state.step - 1);
       showStep(); save(); return;
@@ -778,9 +934,9 @@
       chip.innerHTML = '체험 <b>0</b>회 · 가입 +2';
     }
     if(s3){
-      if(rem > 0) s3.textContent = '남은 체험 ' + rem + '회 · 샘플 보기를 누르면 1회가 사용돼요.';
+      if(rem > 0) s3.textContent = '남은 체험 ' + rem + '회 · 누르면 1회가 사용돼요.';
       else if(!user) s3.textContent = '무료 체험 1회를 다 썼어요 · 가입하면 2회 더 볼 수 있어요.';
-      else s3.textContent = '체험 횟수를 다 썼어요 · 명함 제작 문의는 전화 010-5041-2416 / 문자';
+      else s3.textContent = '체험 횟수를 다 썼어요 · 문의는 전화·문자로';
     }
   }
 
@@ -805,17 +961,17 @@
     if(mode === 'limit'){
       e.textContent = '무료 체험 1회 사용';
       t.textContent = '가입하면 2회 더 체험할 수 있어요.';
-      s.innerHTML = '비회원 체험은 1회까지예요. 이름·주소·연락처만 넣으면 <b>총 3회</b>로 늘어나요. (남은 체험 2회 추가)';
+      s.innerHTML = '이름·주소·연락처만 넣으면 <b>총 3회</b>가 돼요.';
       pendingAfterSignup = true;
     } else if(mode === 'chip'){
       e.textContent = '간단 회원가입';
-      t.textContent = '이름·주소·연락처만 넣고 2회 더.';
-      s.innerHTML = '가입하면 체험 횟수가 <b>총 3회</b>가 돼요. (남은 체험 2회 추가 · 비밀번호 없음)';
+      t.textContent = '가입하면 2회 더 체험할 수 있어요.';
+      s.innerHTML = '이름·주소·연락처만 넣으면 <b>총 3회</b>가 돼요.';
       pendingAfterSignup = false;
     } else {
       e.textContent = '체험 1회 완료';
       t.textContent = '한 번 더 볼 수 있게, 이름·주소·연락처만.';
-      s.innerHTML = '지금 가입하면 체험 횟수가 <b>총 3회</b>가 돼요. (남은 체험 2회 추가 · 비밀번호 없음)';
+      s.innerHTML = '가입하면 체험 횟수가 <b>총 3회</b>가 돼요.';
       pendingAfterSignup = false;
     }
     openModal('mSignup');
@@ -823,8 +979,8 @@
 
   function openEnd(){
     var user = readUser(), sub = $('endSub');
-    if(user && user.name) sub.innerHTML = esc(user.name) + '님, 체험 3회를 모두 사용하셨어요.<br>명함 제작 문의는 전화 <b>010-5041-2416</b> / 문자로 연락 주세요.';
-    else sub.innerHTML = '명함 제작 문의는 전화 <b>010-5041-2416</b> / 문자로 연락 주세요.';
+    if(user && user.name) sub.innerHTML = esc(user.name) + '님, 명함 제작 문의는 전화나 문자로 연락 주세요.';
+    else sub.innerHTML = '명함 제작 문의는 전화나 문자로 연락 주세요.';
     openModal('mEnd');
   }
 
@@ -851,7 +1007,7 @@
     function fail(msg, id){ err.hidden = false; err.textContent = msg; try{ $(id).focus(); }catch(e){} }
     if(name.length < 1) return fail('이름을 넣어 주세요.', 'sgName');
     if(addr.length < 2) return fail('주소를 넣어 주세요.', 'sgAddr');
-    if(!/^01[016789][0-9]{7,8}$/.test(digits)) return fail('휴대폰 번호를 정확히 넣어 주세요. (예: 010-1234-5678)', 'sgPhone');
+    if(!/^01[016789][0-9]{7,8}$/.test(digits)) return fail('휴대폰 번호를 정확히 넣어 주세요.', 'sgPhone');
     var phone = digits.length === 11
       ? digits.slice(0,3) + '-' + digits.slice(3,7) + '-' + digits.slice(7)
       : digits.slice(0,3) + '-' + digits.slice(3,6) + '-' + digits.slice(6);
@@ -881,17 +1037,81 @@
     }
   });
 
-  /* 저장된 단계가 4인데 사용 기록이 없으면(예: 저장소만 지워진 경우) 3단계로 되돌림 */
+  /* 사용 기록 없이 저장된 단계가 4인 경우 3단계로 되돌림 */
   if(state.step === 4 && readUses() < 1){ state.step = 3; renderAll(); showStep(); }
   updateUsesUI();
 
-  /* 스크랩 방지 */
-  document.addEventListener('contextmenu', function(e){ e.preventDefault(); }, {passive:false});
-  document.addEventListener('dragstart', function(e){ e.preventDefault(); });
-  document.addEventListener('copy', function(e){ e.preventDefault(); });
-  document.addEventListener('selectstart', function(e){
-    if(e.target && e.target.closest && e.target.closest('.card, #preview, .tpls')) e.preventDefault();
+  /* 스크랩 방지 : 시도 시 화면 흔들림 + 확대 + 경고 오버레이 + 진동 */
+  var scrapWarnT = null, scrapShakeT = null;
+  function isField(t){
+    if(!t || !t.tagName) return false;
+    var n = t.tagName;
+    return n === 'INPUT' || n === 'TEXTAREA' || n === 'SELECT' || (t.isContentEditable === true);
+  }
+  function scrapHit(){
+    var pv = $('preview'), tp = $('tpls');
+    if(pv){ pv.classList.remove('scrap-shake'); void pv.offsetWidth; }
+    if(tp){ tp.classList.remove('scrap-shake'); void tp.offsetWidth; }
+    if(state.step === 4){
+      if(pv) pv.classList.add('scrap-shake');
+      if(tp) tp.classList.add('scrap-shake');
+    }
+    var w = $('scrapWarn');
+    if(w){ w.classList.add('on'); w.setAttribute('aria-hidden', 'false'); }
+    clearTimeout(scrapWarnT);
+    scrapWarnT = setTimeout(function(){
+      if(w){ w.classList.remove('on'); w.setAttribute('aria-hidden', 'true'); }
+    }, 1200);
+    clearTimeout(scrapShakeT);
+    scrapShakeT = setTimeout(function(){
+      if(pv) pv.classList.remove('scrap-shake');
+      if(tp) tp.classList.remove('scrap-shake');
+    }, 720);
+    try{ if(navigator.vibrate) navigator.vibrate([60,30,60]); }catch(e){}
+  }
+  document.addEventListener('contextmenu', function(e){
+    if(isField(e.target)) return;
+    e.preventDefault();
+    scrapHit();
+  }, {passive:false});
+  document.addEventListener('dragstart', function(e){
+    if(isField(e.target)) return;
+    e.preventDefault();
+    scrapHit();
   });
+  document.addEventListener('copy', function(e){
+    if(isField(e.target)) return;
+    e.preventDefault();
+    scrapHit();
+  });
+  document.addEventListener('cut', function(e){
+    if(isField(e.target)) return;
+    e.preventDefault();
+    scrapHit();
+  });
+  document.addEventListener('selectstart', function(e){
+    var t = e.target;
+    if(isField(t)) return;
+    if(t && t.closest && t.closest('.card, #preview, .tpls')){
+      e.preventDefault();
+      scrapHit();
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    var mod = e.ctrlKey || e.metaKey;
+    var field = isField(e.target);
+    var block = false;
+    if(e.key === 'F12' || e.key === 'PrintScreen' || e.keyCode === 44) block = true;
+    else if(mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) block = true;
+    else if(mod && (k === 's' || k === 'p' || k === 'u')) block = true;
+    else if(mod && !field && (k === 'c' || k === 'x' || k === 'a')) block = true;
+    if(block){
+      e.preventDefault();
+      scrapHit();
+    }
+  });
+  window.addEventListener('beforeprint', function(){ scrapHit(); });
 })();
 </script>
 </body>
