@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#090c11">
+<title>명함딸깍 관리자</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2314171D'/%3E%3Ccircle cx='19' cy='20' r='6.5' fill='%232F7BFF'/%3E%3Ccircle cx='32' cy='20' r='6.5' fill='%23FF3D7F'/%3E%3Ccircle cx='45' cy='20' r='6.5' fill='%23FFC22E'/%3E%3Crect x='13' y='34' width='38' height='11' rx='5.5' fill='%23FF5A2A'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --page:#090c11; --panel:#111722; --panel-2:#0d131c; --line:#222c3a; --line-2:#1b2431;
+    --txt:#e9eef7; --mut:#8b9ab0; --mut-2:#64748b;
+    --gold:#e3c17a; --gold2:#c9a35c; --red:#ff8a7a; --green:#7ee2a8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:radial-gradient(120% 60% at 50% 0%, #121a26 0%, #090c11 55%);
+    color:var(--txt);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;
+    line-height:1.55;letter-spacing:-.01em;
+    padding-bottom:calc(110px + env(safe-area-inset-bottom));
+  }
+  a{color:inherit}
+  button,input,textarea{font-family:inherit}
+  .wrap{width:100%;max-width:820px;margin:0 auto;padding:0 16px}
+
+  /* top */
+  .tbar{position:sticky;top:0;z-index:30;background:rgba(9,12,17,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-2)}
+  .tbar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px}
+  .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:16px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .brand .dots{display:grid;grid-template-columns:repeat(2,7px);gap:2.5px}
+  .brand .dots i{display:block;width:7px;height:7px;border-radius:50%}
+  .brand .hot{color:var(--gold)}
+  .brand em{font-style:normal;font-weight:600;color:var(--mut);font-size:12.5px;margin-left:2px}
+  .tbar-act{display:flex;align-items:center;gap:8px}
+  .mini{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);color:#c8d4e4;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .mini:hover{border-color:var(--gold2);color:var(--gold)}
+
+  /* login */
+  .login{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 130px);padding:24px 0}
+  .lcard{width:100%;max-width:380px;background:linear-gradient(180deg,#121a26,#0e141e);border:1px solid var(--line);border-radius:24px;padding:28px 22px 24px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold);border:1px solid rgba(227,193,122,.35);background:rgba(227,193,122,.08);padding:4px 10px;border-radius:999px}
+  .lcard h1{margin:14px 0 0;font-size:22px;font-weight:800;letter-spacing:-.03em}
+  .lcard p.sub{margin:8px 0 0;font-size:13px;color:var(--mut);line-height:1.6}
+  .field{display:block;margin-top:14px}
+  .field .lb{display:block;font-size:12px;color:var(--mut);margin-bottom:6px}
+  .inp{width:100%;background:#0c121a;border:1px solid #263141;border-radius:12px;padding:12px 14px;color:#fff;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+  .inp::placeholder{color:#4d5c70}
+  .inp:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(227,193,122,.14)}
+  textarea.inp{resize:vertical;min-height:74px;line-height:1.55}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:18px;border:0;border-radius:14px;background:linear-gradient(135deg,#e3c17a,#c9a35c);color:#14171c;font-size:15.5px;font-weight:800;cursor:pointer}
+  .btn:active{filter:brightness(.94)}
+  .btn[disabled]{opacity:.55;cursor:default}
+  .btn.line{background:var(--panel-2);border:1px solid var(--line);color:#c8d4e4;font-weight:700;min-height:44px;font-size:13.5px;margin-top:10px}
+  .msg{margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--mut);min-height:1em}
+  .msg.err{color:var(--red)}
+  .msg.ok{color:var(--green)}
+
+  /* app */
+  .app{display:none;padding-top:18px}
+  .app.on{display:block}
+  .login.off{display:none}
+  .note-top{font-size:13px;color:var(--mut);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 15px;line-height:1.6;margin:0 0 16px}
+  .note-top b{color:var(--gold);font-weight:700}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 16px 18px;margin:0 0 14px}
+  .card > h2{margin:0 0 4px;font-size:15.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+  .card > h2 .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:rgba(227,193,122,.14);border:1px solid rgba(227,193,122,.3);color:var(--gold);font-size:11.5px;font-weight:800}
+  .card > .desc{margin:0 0 10px;font-size:12.5px;color:var(--mut);line-height:1.55}
+  .row2{display:grid;gap:10px}
+  @media (min-width:600px){ .row2.c2{grid-template-columns:1fr 1fr} .row2.c3{grid-template-columns:1fr 1fr 1fr} }
+  .grp{border:1px solid var(--line-2);border-radius:14px;padding:12px 12px 14px;margin-top:12px;background:rgba(255,255,255,.018)}
+  .grp .gh{font-size:12.5px;font-weight:800;color:var(--gold);letter-spacing:.02em;margin:0 0 2px}
+  .hint{font-size:11.5px;color:var(--mut-2);margin:6px 0 0;line-height:1.55}
+
+  .savebar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(9,12,17,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+  .savebar-in{display:flex;align-items:center;gap:10px}
+  .savebar .stat{flex:1;min-width:0;font-size:12.5px;line-height:1.45;color:var(--mut)}
+  .savebar .stat.err{color:var(--red)}
+  .savebar .stat.ok{color:var(--green)}
+  .savebar .btn{width:auto;margin:0;padding:0 20px;min-height:48px;white-space:nowrap;font-size:15px}
+  .savebar a.commit{color:var(--gold);text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header class="tbar">
+  <div class="wrap tbar-in">
+    <a class="brand" href="../" aria-label="명함딸깍 홈페이지">
+      <span class="dots" aria-hidden="true"><i style="background:#2F7BFF"></i><i style="background:#FF3D7F"></i><i style="background:#FFC22E"></i><i style="background:#14171D;border:1px solid #2a3647"></i></span>
+      <span>명함<span class="hot">딸깍</span><em>관리자</em></span>
+    </a>
+    <div class="tbar-act">
+      <a class="mini" href="../" target="_blank" rel="noopener">홈페이지 보기 ↗</a>
+      <button class="mini" id="logoutBtn" type="button" hidden>로그아웃</button>
+    </div>
+  </div>
+</header>
+
+<!-- 로그인 -->
+<main class="login" id="loginView">
+  <div class="wrap">
+    <div class="lcard">
+      <span class="eyebrow">ADMIN</span>
+      <h1>관리자 로그인</h1>
+      <p class="sub">명함딸깍 홈페이지 내용을 고치려면 아이디와 비밀번호를 넣어 주세요.</p>
+      <form id="loginForm" novalidate>
+        <label class="field"><span class="lb">아이디</span>
+          <input class="inp" id="lgId" type="text" autocomplete="username" placeholder="아이디" autocapitalize="off" spellcheck="false">
+        </label>
+        <label class="field"><span class="lb">비밀번호</span>
+          <input class="inp" id="lgPw" type="password" autocomplete="current-password" placeholder="비밀번호">
+        </label>
+        <button class="btn" type="submit" id="lgBtn">로그인</button>
+        <p class="msg" id="lgMsg" role="alert"></p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- 관리자 화면 -->
+<main class="app" id="appView">
+  <div class="wrap">
+    <p class="note-top">고친 내용을 <b>저장</b>하면 GitHub 저장소(<b>platform2416/myeongham-ddalggak</b>)의 <b>content.json</b>에 커밋돼요. 저장한 뒤 <b>1~2분</b>쯤 지나면 홈페이지에 반영됩니다. 아래 <b>깃허브 저장 토큰</b>이 있어야 저장할 수 있어요.</p>
+
+    <section class="card">
+      <h2><span class="n">1</span>히어로 (첫 화면 문구)</h2>
+      <div class="row2 c2">
+        <label class="field"><span class="lb">작은 소개 문구 (후크 위)</span>
+          <input class="inp" id="hero-eyebrow" type="text" maxlength="60">
+        </label>
+        <label class="field"><span class="lb">후크 첫 줄 (강조 단어 앞)</span>
+          <input class="inp" id="hero-hookBefore" type="text" maxlength="30">
+        </label>
+      </div>
+      <div class="row2 c2">
+        <label class="field"><span class="lb">강조 단어 (주황색)</span>
+          <input class="inp" id="hero-hookAccent" type="text" maxlength="20">
+        </label>
+        <label class="field"><span class="lb">후크 둘째 줄</span>
+          <input class="inp" id="hero-hookAfter" type="text" maxlength="40">
+        </label>
+      </div>
+      <label class="field"><span class="lb">부제 (한두 줄 설명)</span>
+        <textarea class="inp" id="hero-sub" maxlength="240"></textarea>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">2</span>품목 5개 (이름 · 규격 · 설명 · 가격)</h2>
+      <p class="desc">가격은 “부터”가 붙는 시작가예요. 숫자와 ‘원’까지 그대로 적어 주세요. (예: 15,000원)</p>
+      <div id="itemsForm"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">3</span>진행 방법 3단계</h2>
+      <div id="stepsForm"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">4</span>문의 전화 · 이메일</h2>
+      <div class="row2 c2">
+        <label class="field"><span class="lb">전화번호 (홈페이지 전체에 반영돼요)</span>
+          <input class="inp" id="contact-phone" type="tel" maxlength="20" placeholder="010-5041-2416">
+        </label>
+        <label class="field"><span class="lb">이메일</span>
+          <input class="inp" id="contact-email" type="email" maxlength="60" placeholder="best_2416@naver.com">
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">5</span>안내 문구</h2>
+      <label class="field"><span class="lb">가격표 각주</span>
+        <textarea class="inp" id="notices-priceNote" maxlength="200"></textarea>
+      </label>
+      <label class="field"><span class="lb">명함 샘플 안내 (샘플 버튼 아래)</span>
+        <textarea class="inp" id="notices-sampleNote" maxlength="200"></textarea>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">6</span>깃허브 저장 토큰</h2>
+      <p class="desc">GitHub → Settings → Developer settings → Fine-grained tokens 에서 이 저장소(myeongham-ddalggak)의 <b>Contents: Read and write</b> 권한만 준 토큰을 만들어 넣어 주세요. 토큰은 이 브라우저(localStorage)에만 저장되고 어디로도 보내지지 않아요.</p>
+      <label class="field"><span class="lb">깃허브 저장 토큰 (Fine-grained PAT)</span>
+        <input class="inp" id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+      </label>
+      <p class="hint" id="tokenState">토큰이 저장되어 있지 않아요.</p>
+      <button class="btn line" id="clearTokenBtn" type="button">저장된 토큰 지우기</button>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">7</span>관리자 비밀번호 바꾸기</h2>
+      <p class="desc">바꾼 비밀번호는 해시로 만들어 이 브라우저에만 저장돼요. (다른 기기·브라우저에는 적용되지 않아요.)</p>
+      <div class="row2 c2">
+        <label class="field"><span class="lb">새 비밀번호 (4자 이상)</span>
+          <input class="inp" id="pwNew" type="password" autocomplete="new-password">
+        </label>
+        <label class="field"><span class="lb">새 비밀번호 한 번 더</span>
+          <input class="inp" id="pwNew2" type="password" autocomplete="new-password">
+        </label>
+      </div>
+      <button class="btn line" id="pwBtn" type="button">비밀번호 바꾸기</button>
+      <p class="msg" id="pwMsg" role="status"></p>
+    </section>
+  </div>
+</main>
+
+<!-- 저장 바 -->
+<div class="savebar" id="saveBar" hidden>
+  <div class="wrap savebar-in">
+    <div class="stat" id="saveStat">내용을 고치고 ‘저장’을 누르세요.</div>
+    <button class="btn" id="saveBtn" type="button">저장 (GitHub에 커밋)</button>
+  </div>
+</div>
+
+<script src="./admin.js"></script>
+</body>
+</html>
