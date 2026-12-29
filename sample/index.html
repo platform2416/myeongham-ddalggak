@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>명함딸깍 · 명함 신청 샘플</title>
 <style>
@@ -14,14 +14,21 @@
     --sh-btn-down:0 1px 0 #05080e, 0 6px 12px -8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05);
     --sh-gold:0 5px 0 #7d5f2c, 0 16px 26px -10px rgba(227,193,122,.45), inset 0 1px 0 rgba(255,255,255,.65);
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
+  *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  /* 화면 가로 밀림·흔들림 고정 : 좌우 넘침을 잘라 스크롤·확대 이동을 원천 차단 */
+  html,body{margin:0;padding:0;width:100%;max-width:100%;
+    overflow-x:hidden;overflow-x:clip;
+    overscroll-behavior-x:none;touch-action:pan-y;-ms-touch-action:pan-y;
+    -webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{
     background:radial-gradient(120% 60% at 50% 0%, #151f32 0%, #0a1019 48%, #070a10 100%);
     color:var(--txt); font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
     min-height:100vh; padding:12px 16px calc(48px + env(safe-area-inset-bottom));
-    max-width:680px; margin:0 auto; overflow-x:hidden;
+    max-width:680px; margin:0 auto;
   }
+  a,button,.btn,[role="button"]{touch-action:manipulation}
+  img,svg{max-width:100%}
+  h1,p{overflow-wrap:break-word}
   .bar{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:10px}
   .back{width:44px;height:44px;border-radius:50%;border:1px solid #2e3d54;background:linear-gradient(180deg,#182336,#0c121c);
     color:#eaf0fa;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;
@@ -30,13 +37,13 @@
   .back:hover{border-color:#4a5e7d}
   .back:active{transform:translateY(2px);box-shadow:var(--sh-btn-down)}
   .stepno{font-size:12px;color:var(--mut);letter-spacing:.1em;margin-left:auto}
-  .step{display:none}
+  .step{display:none;min-width:0;max-width:100%}
   .step.on{display:block}
   h1{font-size:22px;margin:4px 0 4px;letter-spacing:-.3px;text-shadow:0 1px 0 rgba(0,0,0,.5)}
   .lead{font-size:13px;color:var(--mut);margin:0 0 18px;line-height:1.5}
 
-  .picks{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-  .pick{
+  .picks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px}
+  .pick{min-width:0;
     display:flex;align-items:center;gap:10px;border:1px solid #2f3f57;background:linear-gradient(180deg,#182336 0%,#0c121c 100%);
     color:#cfdaeb;border-radius:15px;padding:14px 13px;font-size:14.5px;font-family:inherit;
     cursor:pointer;text-align:left;min-height:54px;box-shadow:var(--sh-btn);
@@ -73,8 +80,8 @@
   .ghost:hover{border-color:#44597a}
   .ghost:active{transform:translateY(2px);box-shadow:var(--sh-btn-down)}
 
-  .designs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-  .des{
+  .designs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
+  .des{min-width:0;
     display:flex;align-items:center;gap:10px;border:1px solid #2f3f57;background:linear-gradient(180deg,#182336 0%,#0c121c 100%);
     color:#cfdaeb;border-radius:13px;padding:12px;font-size:14px;font-family:inherit;cursor:pointer;text-align:left;
     box-shadow:var(--sh-btn);transition:transform .14s, box-shadow .14s, border-color .14s, color .14s;
@@ -93,8 +100,8 @@
   details.more[open] summary::before{content:"▾ ";}
   details.more .tpls{margin-top:12px}
 
-  .tpls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .tpl{
+  .tpls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .tpl{min-width:0;
     display:block;text-align:left;padding:0;border:0;background:none;font-family:inherit;cursor:pointer;
     color:var(--mut);font-size:11px;perspective:700px;
   }
@@ -223,9 +230,9 @@
   }
 
   /* ── 3D preview stage ── */
-  #preview{display:flex; flex-direction:column; gap:18px; align-items:center;
+  #preview{display:flex; flex-direction:column; gap:18px; align-items:center; width:100%; max-width:100%; min-width:0;
     user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; perspective:1200px}
-  .scene{position:relative; width:100%; max-width:430px; margin:0 auto; perspective:1100px; touch-action:pan-y}
+  .scene{position:relative; width:100%; max-width:min(430px,100%); margin:0 auto; perspective:1100px; touch-action:pan-y}
   .card3d{position:relative; width:100%; aspect-ratio:9/5; transform-style:preserve-3d;
     transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
     transition:transform .2s ease-out; will-change:transform}
@@ -254,19 +261,16 @@
   .hint{font-size:11.5px; color:#6c7d94; text-align:center; margin-top:14px; line-height:1.5}
   .cur{font-size:12px;color:var(--gold);margin:0 0 8px}
 
-  /* ── scrap shake + warning overlay ── */
+  /* ── scrap warning (좌우 흔들림 없이 제자리에서 살짝 커지는 경고만) ── */
   @keyframes scrapShake{
-    0%{transform:scale(1) translate(0,0) rotate(0deg)}
-    12%{transform:scale(1.10) translate(-10px,-4px) rotate(-1.6deg)}
-    26%{transform:scale(1.15) translate(10px,4px) rotate(1.6deg)}
-    42%{transform:scale(1.10) translate(-8px,2px) rotate(-1.2deg)}
-    58%{transform:scale(1.06) translate(6px,-2px) rotate(.8deg)}
-    76%{transform:scale(1.03) translate(-3px,1px) rotate(-.3deg)}
-    100%{transform:scale(1) translate(0,0) rotate(0deg)}
+    0%{transform:scale(1)}
+    30%{transform:scale(1.03) translateY(-2px)}
+    60%{transform:scale(1.015) translateY(0)}
+    100%{transform:scale(1)}
   }
-  #preview.scrap-shake .scene{animation:scrapShake .62s cubic-bezier(.36,.07,.19,.97) both}
+  #preview.scrap-shake .scene{animation:scrapShake .5s ease-out both; transform-origin:50% 50%}
   #preview.scrap-shake .face{filter:drop-shadow(0 0 14px rgba(255,138,122,.8))}
-  .tpls.scrap-shake{animation:scrapShake .62s cubic-bezier(.36,.07,.19,.97) both}
+  .tpls.scrap-shake{animation:scrapShake .5s ease-out both; transform-origin:50% 50%}
   .scrapwarn{position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:24px;
     pointer-events:none; opacity:0; transition:opacity .18s ease}
   .scrapwarn.on{opacity:1}
@@ -280,51 +284,13 @@
   .scrapwarn b{font-size:15.5px; font-weight:800; letter-spacing:-.02em}
   .scrapwarn span{font-size:12.5px; color:#d8a9a0; line-height:1.5; word-break:keep-all}
 
-  /* ── 명함딸깍 헤더 · 체험 횟수 · 모달 ── */
+  /* ── 명함딸깍 헤더 ── */
   .barleft{display:flex;align-items:center;gap:4px;min-width:0}
   .brand{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:-.03em;color:var(--gold);padding:8px 4px;white-space:nowrap;line-height:1}
   .brand i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block;flex:none;box-shadow:0 0 0 3px rgba(227,193,122,.18)}
   .barright{display:flex;align-items:center;gap:8px;margin-left:auto}
   .barright .stepno{margin-left:0}
-  .uses{display:inline-flex;align-items:center;gap:2px;height:32px;padding:0 12px;border-radius:999px;border:1px solid #2f3f57;
-    background:linear-gradient(180deg,#182336,#0c121c);color:#cfdaeb;font-size:11.5px;font-weight:700;font-family:inherit;letter-spacing:0;white-space:nowrap;cursor:default;line-height:1;
-    box-shadow:0 2px 0 #05080e, 0 8px 14px -8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08)}
-  .uses b{color:var(--gold);font-weight:800;font-size:12.5px;margin:0 2px}
-  .uses.zero b{color:var(--red)}
-  .uses.can{cursor:pointer;border-color:rgba(227,193,122,.55);color:var(--gold);background:linear-gradient(180deg,rgba(227,193,122,.18),rgba(227,193,122,.05))}
-  .uses.can:active{transform:translateY(1px)}
-  .step3use{margin:10px 0 0;text-align:center;font-size:12px;color:var(--mut);line-height:1.5}
-
-  .mbk{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:14px;background:rgba(4,7,11,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .2s ease}
-  .mbk[hidden]{display:none}
-  .mbk.on{opacity:1}
-  .mbox{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 28px);overflow-y:auto;background:linear-gradient(180deg,#141d2d,#0d131e);border:1px solid #2f3f57;border-radius:22px;padding:22px 20px calc(18px + env(safe-area-inset-bottom));
-    box-shadow:0 1px 0 rgba(255,255,255,.10) inset, 0 6px 0 #060a12, 0 30px 70px rgba(0,0,0,.6);
-    transform:translateY(18px) scale(.98);transition:transform .24s cubic-bezier(.2,.9,.2,1)}
-  .mbk.on .mbox{transform:none}
-  @media (min-width:560px){ .mbk{align-items:center} .mbox{border-radius:24px;padding:26px 24px 22px} }
-  .m-e{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(227,193,122,.35);background:rgba(227,193,122,.08);padding:4px 10px;border-radius:999px;line-height:1.3}
-  .mbox h2{margin:12px 34px 0 0;font-size:20px;font-weight:800;line-height:1.35;letter-spacing:-.03em;color:#fff;word-break:keep-all}
-  .m-sub{margin:8px 0 0;font-size:13.5px;line-height:1.62;color:var(--mut);word-break:keep-all}
-  .m-sub b{color:#fff;font-weight:700}
-  .mform{margin-top:14px}
-  .mfield{display:block;margin-top:10px}
-  .mfield .mlabel{display:block;font-size:11.5px;color:var(--mut);margin:0 0 5px;letter-spacing:.02em}
-  .mfield input{width:100%;background:linear-gradient(180deg,#0a1018,#0d141e);border:1px solid #2a3850;border-radius:12px;padding:12px 14px;color:#fff;font-size:16px;font-family:inherit;outline:none;box-shadow:inset 0 2px 4px rgba(0,0,0,.55);transition:border-color .15s,box-shadow .15s}
-  .mfield input::placeholder{color:#51617a}
-  .mfield input:focus{border-color:var(--gold2);box-shadow:inset 0 2px 4px rgba(0,0,0,.5), 0 0 0 3px rgba(227,193,122,.16)}
-  .merr{margin:10px 0 0;font-size:12.5px;color:var(--red);line-height:1.5;text-align:left}
-  .m-note{margin:12px 0 0;font-size:11.5px;line-height:1.6;color:#6f7e93}
-  .mrow{display:grid;gap:9px;margin-top:16px}
-  .mbtn{width:100%;min-height:52px;border-radius:14px;border:0;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;letter-spacing:-.01em;transition:transform .14s, box-shadow .14s, filter .14s}
-  .mbtn.gold{background:linear-gradient(180deg,#f4d898 0%,#e3c17a 45%,#c9a35c 100%);color:#17130a;
-    box-shadow:0 4px 0 #7d5f2c, 0 14px 22px -10px rgba(227,193,122,.4), inset 0 1px 0 rgba(255,255,255,.6)}
-  .mbtn.gold:active{transform:translateY(3px);box-shadow:0 1px 0 #7d5f2c, 0 6px 12px -8px rgba(227,193,122,.35), inset 0 1px 0 rgba(255,255,255,.45)}
-  .mbtn.line{background:linear-gradient(180deg,#182336,#0c121c);border:1px solid #2f3f57;color:#cfdaeb;font-weight:700;box-shadow:var(--sh-btn)}
-  .mbtn.line:active{transform:translateY(2px);box-shadow:var(--sh-btn-down)}
-  .mbtn.text{background:none;border:0;color:#7f8ea3;font-weight:700;min-height:42px;font-size:13.5px;box-shadow:none}
-  .m-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid #2e3d54;background:linear-gradient(180deg,#182336,#0c121c);color:#9fb0c4;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;line-height:1;box-shadow:0 2px 0 #05080e}
-  .m-close:active{transform:translateY(1px)}
+  /* 무료 체험 횟수 제한·가입 모달 제거 (2026-12-30) : 누구나 횟수 제한 없이 샘플 체험 */
 
   .sfoot{margin-top:26px;padding-top:16px;border-top:1px solid #1e2836;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;font-size:11.5px;color:#6f7e93;line-height:1.6}
   .sfoot a{color:#c8d4e4;text-decoration:none;font-weight:600}
@@ -344,7 +310,6 @@
     <a class="brand" href="../" aria-label="명함딸깍 홈으로"><i aria-hidden="true"></i>명함딸깍</a>
   </div>
   <div class="barright">
-    <button class="uses" id="usesChip" type="button" aria-live="polite">남은 체험 <b id="usesNum">1</b>회</button>
     <div class="stepno" id="stepNo">1 / 4</div>
   </div>
 </div>
@@ -422,7 +387,6 @@
   <input id="f-addr" type="text" maxlength="80" value="">
 
   <button class="primary" id="toPreview" type="button">샘플 보기</button>
-  <p class="step3use" id="step3Use">남은 체험 1회 · 누르면 1회가 사용돼요.</p>
 </section>
 
 <section class="step" id="step4">
@@ -447,48 +411,6 @@
   <span>문의·주문 <a href="tel:16881825">1688-1825</a></span>
   <a class="tohome" href="../">← 홈으로</a>
 </footer>
-
-<!-- 체험 1회 사용 후 : 간단 회원가입 -->
-<div class="mbk" id="mSignup" hidden role="dialog" aria-modal="true" aria-labelledby="sgTitle">
-  <div class="mbox">
-    <button class="m-close" id="sgClose" type="button" aria-label="닫기">✕</button>
-    <span class="m-e" id="sgEyebrow">체험 1회 완료</span>
-    <h2 id="sgTitle">한 번 더 볼 수 있게, 이름·주소·연락처만.</h2>
-    <p class="m-sub" id="sgSub">가입하면 체험 횟수가 <b>총 3회</b>가 돼요.</p>
-    <form class="mform" id="sgForm" novalidate autocomplete="on">
-      <label class="mfield"><span class="mlabel">이름</span>
-        <input id="sgName" type="text" maxlength="20" autocomplete="name" required>
-      </label>
-      <label class="mfield"><span class="mlabel">주소</span>
-        <input id="sgAddr" type="text" maxlength="80" autocomplete="street-address" required>
-      </label>
-      <label class="mfield"><span class="mlabel">연락처 (휴대폰)</span>
-        <input id="sgPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required>
-      </label>
-      <p class="merr" id="sgErr" role="alert" hidden></p>
-      <div class="mrow">
-        <button class="mbtn gold" type="submit" id="sgSubmit">가입하고 계속하기</button>
-        <button class="mbtn text" type="button" id="sgLater">다음에 할게요</button>
-      </div>
-    </form>
-    <p class="m-note">입력한 정보는 이 기기(브라우저)에만 저장돼요.</p>
-  </div>
-</div>
-
-<!-- 체험 3회 모두 사용 -->
-<div class="mbk" id="mEnd" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
-  <div class="mbox">
-    <button class="m-close" id="endClose" type="button" aria-label="닫기">✕</button>
-    <span class="m-e">체험 3회 사용 완료</span>
-    <h2 id="endTitle">체험 횟수를 다 썼어요</h2>
-    <p class="m-sub" id="endSub">명함 제작 문의는 전화나 문자로 연락 주세요.</p>
-    <div class="mrow">
-      <a class="mbtn gold" href="tel:16881825">1688-1825 전화하기</a>
-      <a class="mbtn line" href="sms:16881825">문자 보내기</a>
-      <button class="mbtn text" type="button" id="endLater">닫고 마지막 샘플 보기</button>
-    </div>
-  </div>
-</div>
 
 <!-- 스크랩 경고 오버레이 -->
 <div class="scrapwarn" id="scrapWarn" role="alert" aria-live="assertive" aria-hidden="true">
@@ -886,7 +808,7 @@
       showStep(); save(); return;
     }
     if(t.closest('#toPreview')){
-      requestSample(); return;
+      state.step = 4; renderAll(); showStep(); save(); return;
     }
     if(t.closest('#restart')){
       state.step = 1; state.tax = 0; state.item = 0; state.tpl = curItem().lay * 3;
@@ -894,154 +816,11 @@
     }
   });
 
-  /* ── 체험 횟수 제한 (localStorage) : 비회원 1회 → 가입(이름·주소·연락처) 시 총 3회 ── */
-  var K_USER = 'mhddalkak.user', K_USES = 'mhddalkak.uses';
-  var MAX_GUEST = 1, MAX_MEMBER = 3;
-  var pendingAfterSignup = false;
-  var modalTimers = {};
+  /* ── 무료 체험 제한 해제 (2026-12-30) : 횟수·가입 게이트 없이 누구나 자유롭게 샘플 체험 ── */
+  /* 예전 방문자 브라우저에 남아 있던 체험 기록만 정리한다. */
+  try{ localStorage.removeItem('mhddalkak.user'); localStorage.removeItem('mhddalkak.uses'); }catch(e){}
 
-  function lsRead(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
-  function lsWrite(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
-
-  function readUses(){
-    var n = parseInt(lsRead(K_USES), 10);
-    if(!isFinite(n) || n < 0) n = 0;
-    return n;
-  }
-  function writeUses(n){ lsWrite(K_USES, String(n)); }
-  function readUser(){
-    try{
-      var u = JSON.parse(lsRead(K_USER) || 'null');
-      if(u && typeof u === 'object' && u.name && u.phone) return u;
-    }catch(e){}
-    return null;
-  }
-  function writeUser(u){ lsWrite(K_USER, JSON.stringify(u)); }
-  function maxUses(){ return readUser() ? MAX_MEMBER : MAX_GUEST; }
-  function remaining(){ return Math.max(0, maxUses() - readUses()); }
-
-  function updateUsesUI(){
-    var user = readUser(), uses = readUses(), rem = remaining();
-    var chip = $('usesChip'), s3 = $('step3Use');
-    if(user){
-      chip.className = 'uses' + (rem === 0 ? ' zero' : '');
-      chip.innerHTML = '남은 체험 <b>' + rem + '</b>회';
-    } else if(uses === 0){
-      chip.className = 'uses';
-      chip.innerHTML = '남은 체험 <b>1</b>회';
-    } else {
-      chip.className = 'uses can';
-      chip.innerHTML = '체험 <b>0</b>회 · 가입 +2';
-    }
-    if(s3){
-      if(rem > 0) s3.textContent = '남은 체험 ' + rem + '회 · 누르면 1회가 사용돼요.';
-      else if(!user) s3.textContent = '무료 체험 1회를 다 썼어요 · 가입하면 2회 더 볼 수 있어요.';
-      else s3.textContent = '체험 횟수를 다 썼어요 · 문의는 전화·문자로';
-    }
-  }
-
-  function openModal(id){
-    var m = $(id);
-    clearTimeout(modalTimers[id]);
-    m.hidden = false;
-    requestAnimationFrame(function(){ m.classList.add('on'); });
-    var first = m.querySelector('input, button, a');
-    if(first) setTimeout(function(){ try{ first.focus({preventScroll:true}); }catch(e){} }, 70);
-  }
-  function closeModal(id){
-    var m = $(id);
-    m.classList.remove('on');
-    clearTimeout(modalTimers[id]);
-    modalTimers[id] = setTimeout(function(){ m.hidden = true; }, 190);
-  }
-
-  function openSignup(mode){
-    var e = $('sgEyebrow'), t = $('sgTitle'), s = $('sgSub'), err = $('sgErr');
-    err.hidden = true; err.textContent = '';
-    if(mode === 'limit'){
-      e.textContent = '무료 체험 1회 사용';
-      t.textContent = '가입하면 2회 더 체험할 수 있어요.';
-      s.innerHTML = '이름·주소·연락처만 넣으면 <b>총 3회</b>가 돼요.';
-      pendingAfterSignup = true;
-    } else if(mode === 'chip'){
-      e.textContent = '간단 회원가입';
-      t.textContent = '가입하면 2회 더 체험할 수 있어요.';
-      s.innerHTML = '이름·주소·연락처만 넣으면 <b>총 3회</b>가 돼요.';
-      pendingAfterSignup = false;
-    } else {
-      e.textContent = '체험 1회 완료';
-      t.textContent = '한 번 더 볼 수 있게, 이름·주소·연락처만.';
-      s.innerHTML = '가입하면 체험 횟수가 <b>총 3회</b>가 돼요.';
-      pendingAfterSignup = false;
-    }
-    openModal('mSignup');
-  }
-
-  function openEnd(){
-    var user = readUser(), sub = $('endSub');
-    if(user && user.name) sub.innerHTML = esc(user.name) + '님, 명함 제작 문의는 전화나 문자로 연락 주세요.';
-    else sub.innerHTML = '명함 제작 문의는 전화나 문자로 연락 주세요.';
-    openModal('mEnd');
-  }
-
-  function requestSample(){
-    var user = readUser(), uses = readUses(), max = user ? MAX_MEMBER : MAX_GUEST;
-    if(uses >= max){
-      if(!user) openSignup('limit');
-      else openEnd();
-      return;
-    }
-    writeUses(uses + 1);
-    state.step = 4; renderAll(); showStep(); save();
-    updateUsesUI();
-    if(!user) openSignup('used1');
-    else if(uses + 1 >= max) openEnd();
-  }
-
-  $('sgForm').addEventListener('submit', function(ev){
-    ev.preventDefault();
-    var name = $('sgName').value.trim();
-    var addr = $('sgAddr').value.trim();
-    var digits = $('sgPhone').value.replace(/[^0-9]/g, '');
-    var err = $('sgErr');
-    function fail(msg, id){ err.hidden = false; err.textContent = msg; try{ $(id).focus(); }catch(e){} }
-    if(name.length < 1) return fail('이름을 넣어 주세요.', 'sgName');
-    if(addr.length < 2) return fail('주소를 넣어 주세요.', 'sgAddr');
-    if(!/^01[016789][0-9]{7,8}$/.test(digits)) return fail('휴대폰 번호를 정확히 넣어 주세요.', 'sgPhone');
-    var phone = digits.length === 11
-      ? digits.slice(0,3) + '-' + digits.slice(3,7) + '-' + digits.slice(7)
-      : digits.slice(0,3) + '-' + digits.slice(3,6) + '-' + digits.slice(6);
-    writeUser({name: name, addr: addr, phone: phone, joinedAt: new Date().toISOString()});
-    err.hidden = true;
-    $('sgForm').reset();
-    closeModal('mSignup');
-    updateUsesUI();
-    if(pendingAfterSignup){ pendingAfterSignup = false; requestSample(); }
-  });
-
-  $('usesChip').addEventListener('click', function(){
-    if(readUser()) return;
-    if(readUses() === 0) return;
-    openSignup('chip');
-  });
-  $('sgClose').addEventListener('click', function(){ pendingAfterSignup = false; closeModal('mSignup'); });
-  $('sgLater').addEventListener('click', function(){ pendingAfterSignup = false; closeModal('mSignup'); });
-  $('endClose').addEventListener('click', function(){ closeModal('mEnd'); });
-  $('endLater').addEventListener('click', function(){ closeModal('mEnd'); });
-  $('mSignup').addEventListener('click', function(e){ if(e.target === $('mSignup')){ pendingAfterSignup = false; closeModal('mSignup'); } });
-  $('mEnd').addEventListener('click', function(e){ if(e.target === $('mEnd')) closeModal('mEnd'); });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' || e.key === 'Esc'){
-      if(!$('mSignup').hidden){ pendingAfterSignup = false; closeModal('mSignup'); }
-      if(!$('mEnd').hidden) closeModal('mEnd');
-    }
-  });
-
-  /* 사용 기록 없이 저장된 단계가 4인 경우 3단계로 되돌림 */
-  if(state.step === 4 && readUses() < 1){ state.step = 3; renderAll(); showStep(); }
-  updateUsesUI();
-
-  /* 스크랩 방지 : 시도 시 화면 흔들림 + 확대 + 경고 오버레이 + 진동 */
+  /* 스크랩 방지 : 시도 시 제자리 경고(살짝 커짐) + 경고 오버레이 + 진동 */
   var scrapWarnT = null, scrapShakeT = null;
   function isField(t){
     if(!t || !t.tagName) return false;
@@ -1066,7 +845,7 @@
     scrapShakeT = setTimeout(function(){
       if(pv) pv.classList.remove('scrap-shake');
       if(tp) tp.classList.remove('scrap-shake');
-    }, 720);
+    }, 520);
     try{ if(navigator.vibrate) navigator.vibrate([60,30,60]); }catch(e){}
   }
   document.addEventListener('contextmenu', function(e){
@@ -1112,6 +891,42 @@
     }
   });
   window.addEventListener('beforeprint', function(){ scrapHit(); });
+
+  /* ── 모바일 확대(줌)·가로 흔들림 원천 차단 ──
+     핀치줌·더블탭 확대가 걸리면 화면이 커지며 좌우가 잘림 → 차단, 가로 스크롤 위치는 항상 0으로 고정 */
+  (function(){
+    var docEl = document.documentElement;
+    function isInteractive(t){
+      return !!(t && t.closest && t.closest('a,button,.btn,[role="button"],input,select,textarea,label'));
+    }
+    function blockMulti(e){
+      if(e.touches && e.touches.length > 1){ e.preventDefault(); }
+    }
+    document.addEventListener('touchstart', blockMulti, {passive:false});
+    document.addEventListener('touchmove', blockMulti, {passive:false});
+    ['gesturestart','gesturechange','gestureend'].forEach(function(n){
+      document.addEventListener(n, function(e){ e.preventDefault(); }, {passive:false});
+    });
+    var lastTap = 0;
+    document.addEventListener('touchend', function(e){
+      var now = Date.now();
+      if(now - lastTap <= 320 && !isInteractive(e.target)){ e.preventDefault(); }
+      lastTap = now;
+    }, {passive:false});
+    document.addEventListener('dblclick', function(e){
+      if(!isInteractive(e.target)) e.preventDefault();
+    }, {passive:false});
+    function resetX(){
+      if(window.scrollX !== 0){ window.scrollTo(0, window.scrollY); }
+      if(docEl.scrollLeft) docEl.scrollLeft = 0;
+      if(document.body && document.body.scrollLeft) document.body.scrollLeft = 0;
+    }
+    window.addEventListener('load', resetX);
+    window.addEventListener('resize', resetX);
+    window.addEventListener('orientationchange', function(){ setTimeout(resetX, 120); });
+    window.addEventListener('scroll', resetX, {passive:true});
+    resetX();
+  })();
 })();
 </script>
 </body>

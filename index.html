@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>명함딸깍 — 명함·현수막·배너·전단지·스티커, 딸깍 주문</title>
 <meta name="description" content="명함 1,000매 15,000원부터. 명함·현수막·배너·전단지·스티커를 전화·문자 한 통으로 주문하세요. 디자인까지 맡기면 업태별 캐릭터 일러스트·로고까지.">
 <meta name="theme-color" content="#F3EEE4">
@@ -35,17 +35,23 @@
     --sh-1:0 1px 0 rgba(255,255,255,.92) inset, 0 -1px 0 rgba(16,20,28,.05) inset, 0 2px 4px rgba(16,20,28,.05), 0 16px 28px -16px rgba(16,20,28,.24), 0 34px 54px -34px rgba(16,20,28,.30);
     --sh-2:0 1px 0 rgba(255,255,255,.96) inset, 0 -1px 0 rgba(16,20,28,.05) inset, 0 4px 8px rgba(16,20,28,.07), 0 28px 46px -18px rgba(16,20,28,.30), 0 54px 80px -40px rgba(16,20,28,.36);
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  *,*::before,*::after{box-sizing:border-box}
+  /* 화면 가로 밀림·흔들림 고정 : 좌우 넘침을 잘라 가로 스크롤·확대 이동을 원천 차단 */
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html,body{width:100%;max-width:100%;margin:0;
+    overflow-x:hidden;overflow-x:clip;
+    overscroll-behavior-x:none;touch-action:pan-y;-ms-touch-action:pan-y}
+  a,button,.btn,[role="button"],.card3d{touch-action:manipulation}
+  .card3d,.sample-stage{touch-action:pan-y}
+  img,svg{max-width:100%}
   body{
-    margin:0;background:
+    background:
       radial-gradient(70% 46% at 86% 2%, rgba(255,90,42,.14), transparent 70%),
       radial-gradient(50% 40% at 2% 30%, rgba(47,123,255,.07), transparent 70%),
       linear-gradient(180deg,#F6F2E8 0%, var(--paper) 42%, #EFE8D9 100%);
     color:var(--ink);
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
     line-height:1.55;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
   }
   a{color:inherit}
   svg{display:block}
@@ -328,7 +334,7 @@
   .barcode{height:28px;width:54%;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 13px,transparent 13px 15px);opacity:.85}
 
   /* ══ 3. STEPS — pinned 3D rotating card prism + step list ══ */
-  .steps-sec{position:relative;padding:0;height:250svh;background:linear-gradient(180deg,#F8E9D3 0%,#F1DAB9 100%)}
+  .steps-sec{position:relative;padding:0;height:250svh;overflow-x:clip;background:linear-gradient(180deg,#F8E9D3 0%,#F1DAB9 100%)}
   .steps-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden;padding:74px 0 12px}
   .steps-pin::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(20,23,29,.10) 1px,transparent 1.4px);background-size:24px 24px;opacity:.55;-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(180deg,transparent,#000 26%,#000 74%,transparent)}
   @media (max-height:640px), (orientation:landscape) and (max-height:560px){
@@ -497,12 +503,13 @@
 
   @keyframes scrapShake{
     0%{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1)}
-    12%{transform:rotateX(calc(var(--rx,0deg) + 2deg)) rotateY(calc(var(--ry,0deg) + 6deg)) scale(1.10) translateX(-10px) rotate(-2deg)}
-    26%{transform:rotateX(calc(var(--rx,0deg) - 2deg)) rotateY(calc(var(--ry,0deg) - 7deg)) scale(1.14) translateX(10px) rotate(2deg)}
-    42%{transform:rotateX(calc(var(--rx,0deg) + 2deg)) rotateY(calc(var(--ry,0deg) + 5deg)) scale(1.10) translateX(-8px) rotate(-1.5deg)}
-    58%{transform:rotateX(calc(var(--rx,0deg) - 1deg)) rotateY(calc(var(--ry,0deg) - 4deg)) scale(1.06) translateX(6px) rotate(1deg)}
-    76%{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.03) translateX(-3px)}
+    35%{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.035)}
     100%{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1)}
+  }
+  .stage.scrap-shake .hcard{filter:drop-shadow(0 0 18px rgba(255,138,122,.75))}
+  /* 휴대폰에서는 저절로 떠다니는 부유·회전·튀는 애니메이션을 멈춰 화면을 고정한다 (스크롤 3D 모션·손으로 돌리는 카드는 그대로) */
+  @media (max-width:900px){
+    .slab,.hcard.back,.hcard.front,.sticker,.price-tag,.scroll-cue,.drag-hint svg{animation:none !important}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -736,7 +743,7 @@
           <p class="lead-p">가게 정보를 넣으면 명함 앞·뒤가 바로 나와요. 10업태 43종목, 18가지 디자인.</p>
           <p class="drag-hint"><svg aria-hidden="true"><use href="#i-rotate"/></svg>명함을 돌려 보세요</p>
           <a class="btn sample-btn" href="./sample/">샘플 체험 시작하기 <svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <p class="note-small" data-c="notices.sampleNote">설치 없이 바로 열려요. 처음 1회는 무료, 이름·주소·연락처만 가입하면 총 3회까지 체험할 수 있어요.</p>
+          <p class="note-small" data-c="notices.sampleNote">설치 없이 바로 열려요. 가입도 횟수 제한도 없이 누구나 자유롭게 체험해 보세요.</p>
         </div>
 
         <div class="sample-stage" id="cardStage">
@@ -1140,13 +1147,9 @@
     var tz = (1 - inP) * -240;
     var scale = 1 - (1 - inP) * 0.14 - smoothstep(0.86, 1, sampleSP) * 0.06;
     var more = false;
+    /* 아이들 스웨이(저절로 좌우로 흔들리며 도는 모션) 제거 : 카드는 손가락으로 직접 돌릴 때만 움직인다 */
     var idle = 0;
-    var inView = sampleSP > 0.001 && sampleSP < 0.999;
-    if(!card.dragging && Math.abs(card.vel) <= 0.03 && inView){
-      idle = Math.sin(now * 0.0011) * 5.5;
-      more = true;
-    }
-    var yaw = scrollYaw + card.userYaw + idle;
+    var yaw = scrollYaw + card.userYaw;
     card3d.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,' + tz.toFixed(0) + 'px) rotateX(' + pitch.toFixed(2) + 'deg) rotateY(' + yaw.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
     var gx = 50 + Math.sin(yaw * Math.PI / 180) * 46;
     var gy = 30 + pitch * 0.9;
@@ -1289,6 +1292,41 @@
     });
     ro.observe(document.body);
   }
+  /* ── 모바일 확대(줌)·가로 흔들림 원천 차단 ──
+     핀치줌·더블탭 확대가 걸리면 화면이 커지며 좌우가 잘림 → 차단, 가로 스크롤 위치는 항상 0으로 고정.
+     버튼·링크·카드 조작은 그대로 통과한다. */
+  (function(){
+    function isInteractive(t){
+      return !!(t && t.closest && t.closest('a,button,.btn,[role="button"],input,select,textarea,label'));
+    }
+    function blockMulti(e){
+      if(e.touches && e.touches.length > 1){ e.preventDefault(); }
+    }
+    document.addEventListener('touchstart', blockMulti, {passive:false});
+    document.addEventListener('touchmove', blockMulti, {passive:false});
+    ['gesturestart','gesturechange','gestureend'].forEach(function(n){
+      document.addEventListener(n, function(e){ e.preventDefault(); }, {passive:false});
+    });
+    var lastTap = 0;
+    document.addEventListener('touchend', function(e){
+      var now = Date.now();
+      if(now - lastTap <= 320 && !isInteractive(e.target)){ e.preventDefault(); }
+      lastTap = now;
+    }, {passive:false});
+    document.addEventListener('dblclick', function(e){
+      if(!isInteractive(e.target)) e.preventDefault();
+    }, {passive:false});
+    function resetX(){
+      if(window.scrollX !== 0){ window.scrollTo(0, window.scrollY); }
+      if(docEl.scrollLeft) docEl.scrollLeft = 0;
+      if(document.body && document.body.scrollLeft) document.body.scrollLeft = 0;
+    }
+    window.addEventListener('load', resetX);
+    window.addEventListener('resize', resetX);
+    window.addEventListener('orientationchange', function(){ setTimeout(resetX, 120); });
+    window.addEventListener('scroll', resetX, {passive:true});
+    resetX();
+  })();
 })();
 </script>
 </body>
