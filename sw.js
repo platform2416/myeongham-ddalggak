@@ -5,12 +5,28 @@
    - 범위: sw.js 가 있는 폴더(./) 하위 전체 (sample/ 포함) */
 'use strict';
 
-var VERSION = 'myeongham-ddalggak-v3-2026-12-30';
+var VERSION = 'myeongham-ddalggak-v4-2026-12-30';
 var CACHE = 'myeongham-ddalggak-cache-' + VERSION;
 
 var PRECACHE = [
   './',
   './index.html',
+  './assets/shop.css',
+  './assets/shop.js',
+  './products/card/',
+  './products/card/index.html',
+  './products/banner/',
+  './products/banner/index.html',
+  './products/xbanner/',
+  './products/xbanner/index.html',
+  './products/flyer/',
+  './products/flyer/index.html',
+  './products/sticker/',
+  './products/sticker/index.html',
+  './price/',
+  './price/index.html',
+  './order/',
+  './order/index.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

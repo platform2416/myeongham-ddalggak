@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-root="./">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>명함딸깍 — 명함·현수막·전단지·스티커 인쇄 제작 전문</title>
+<title>명함딸깍 — 명함·현수막·배너·전단지·스티커 인쇄 제작</title>
 <meta name="description" content="명함·현수막·배너·전단지·스티커 인쇄 제작 전문 쇼핑몰 명함딸깍. 소량 100매부터, 용지 선택부터 인쇄·배송까지 합리적인 단가로 제작합니다. 전화·문자 1688-1825.">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,301 +12,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<meta property="og:title" content="명함딸깍 — 가게 홍보물 제작, 한 곳에서 깔끔하게">
-<meta property="og:description" content="명함·현수막·전단지·스티커 제작 전문 쇼핑몰. 전화·문자 1688-1825">
+<meta property="og:title" content="명함딸깍 — 명함·현수막·배너·전단지·스티커 인쇄 제작">
+<meta property="og:description" content="명함·현수막·배너·전단지·스티커 인쇄 제작 전문 쇼핑몰 명함딸깍. 소량 100매부터, 용지 선택부터 인쇄·배송까지 합리적인 단가로 제작합니다. 전화·문자 1688-1825.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="./assets/shop/hero-cards.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Crect x='14' y='20' width='36' height='24' rx='4' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='24' cy='32' r='3.2' fill='%23fff'/%3E%3Crect x='31' y='28.5' width='13' height='3' rx='1.5' fill='%23fff'/%3E%3Crect x='31' y='34' width='8.5' height='3' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>
-  :root{
-    --bg:#FFFFFF;
-    --soft:#F7F8FA;
-    --line:#E5E8EB;
-    --line-soft:#F1F3F5;
-    --ink:#191F28;
-    --ink-2:#333D4B;
-    --body:#4E5968;
-    --sub:#6B7684;
-    --blue:#1A56DB;
-    --blue-dark:#1240A8;
-    --blue-soft:#EEF4FF;
-    --blue-line:#D6E4FF;
-    --wrap:1200px;
-  }
-  *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  html.menu-open{overflow:hidden}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
-    line-height:1.5;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
-  img{max-width:100%;display:block}
-  a{color:inherit}
-  button{font-family:inherit}
-  [hidden]{display:none !important}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
-
-  /* ── 버튼 ── */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;
-    font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;line-height:1;
-    border:1px solid transparent;transition:background-color .15s,border-color .15s,color .15s}
-  .btn-primary{background:var(--blue);color:#fff}
-  .btn-primary:hover{background:var(--blue-dark)}
-  .btn-outline{background:#fff;color:var(--ink);border-color:#D1D6DB}
-  .btn-outline:hover{border-color:#8B95A1}
-  .btn-dark-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
-  .btn-dark-outline:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
-  .btn-sm{height:38px;padding:0 14px;font-size:14px}
-  .btn-lg{height:52px;padding:0 22px;font-size:16px;border-radius:10px}
-
-  /* ── 최상단 안내 바 ── */
-  .topbar{background:var(--ink);color:#D7DCE2;font-size:12.5px;letter-spacing:-.01em}
-  .topbar .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:9px 24px;line-height:1.55;text-align:center}
-  .tb-item{white-space:nowrap}
-  .tb-item + .tb-item::before{content:'·';margin:0 8px;color:#6B7684}
-  .topbar a{color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:2px}
-
-  /* ── 헤더 ── */
-  .hdr{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line)}
-  .hdr-in{display:flex;align-items:center;height:64px;gap:24px}
-  .logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;flex:none}
-  .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--blue);display:inline-flex;align-items:center;justify-content:center;flex:none}
-  .logo-txt{font-size:21px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1}
-  .gnav{display:flex;align-items:center;gap:26px}
-  .gnav a{font-size:15px;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:6px 0}
-  .gnav a:hover{color:var(--blue)}
-  .hdr-right{margin-left:auto;display:flex;align-items:center;gap:16px}
-  .hdr-tel{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-weight:800;font-size:16px;
-    text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
-  .hdr-tel svg{flex:none}
-  .menu-btn{display:none;width:40px;height:40px;border:0;background:transparent;color:var(--ink);
-    align-items:center;justify-content:center;cursor:pointer;border-radius:8px;margin-right:-8px;padding:0}
-  .menu-btn:hover{background:var(--soft)}
-  .mnav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line);box-shadow:0 16px 32px rgba(25,31,40,.08);
-    max-height:calc(100vh - 64px);overflow-y:auto;padding:6px 20px 24px}
-  .mnav a.mnav-link{display:block;padding:15px 4px;font-size:16px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-soft)}
-  .mnav a.mnav-link:hover{color:var(--blue)}
-  .mnav-btns{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-  .mnav-btns .btn{height:48px;width:100%;font-size:15px}
-
-  /* ── 히어로 ── */
-  .hero{padding:56px 0 64px;background:#fff}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:48px;align-items:center}
-  .tag{display:inline-flex;align-items:center;font-size:13px;font-weight:700;color:var(--blue);
-    background:var(--blue-soft);border-radius:999px;padding:7px 14px;margin:0;letter-spacing:.01em;line-height:1.3}
-  .hero h1{font-size:clamp(30px,3.7vw,46px);line-height:1.3;font-weight:800;letter-spacing:-.035em;margin:18px 0 0}
-  .hero-sub{font-size:17px;color:var(--body);line-height:1.65;margin:16px 0 0;max-width:480px;letter-spacing:-.015em}
-  .hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-  .trust{list-style:none;margin:36px 0 0;padding:24px 0 0;border-top:1px solid var(--line);
-    display:flex;flex-wrap:wrap;gap:12px 28px}
-  .trust li{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:600;color:var(--ink-2);letter-spacing:-.015em}
-  .trust svg{flex:none}
-  .hero-media{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F2F4F6;aspect-ratio:16/9}
-  .hero-media img{width:100%;height:100%;object-fit:cover}
-
-  /* ── 카테고리 ── */
-  .cats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;padding:32px 0}
-  .cats-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 16px}
-  .cat{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--ink);padding:4px 0}
-  .cat-th{width:100%;max-width:108px;aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:1px solid var(--line);
-    background:#F2F4F6;display:block;transition:border-color .15s}
-  .cat-th img{width:100%;height:100%;object-fit:cover}
-  .cat-th-icon{display:flex;align-items:center;justify-content:center;background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue)}
-  .cat:hover .cat-th{border-color:var(--blue)}
-  .cat strong{margin-top:12px;font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
-  .cat span.cat-sub{font-size:12.5px;color:var(--sub);margin-top:2px;line-height:1.35}
-
-  /* ── 공통 섹션 ── */
-  .sec{padding:72px 0}
-  .sec-soft{background:var(--soft)}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
-  .eyebrow{font-size:13px;font-weight:700;color:var(--blue);margin:0 0 8px;letter-spacing:0}
-  .sec h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.35}
-  .sec-more{font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:4px 0}
-  .sec-more:hover{text-decoration:underline}
-  .sec-sub{font-size:15px;color:var(--body);line-height:1.65;margin:12px 0 0}
-
-  /* ── 제작 상품 ── */
-  .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-  .pcard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;
-    transition:border-color .15s;scroll-margin-top:88px}
-  .pcard:hover{border-color:#C9D2DC}
-  .pcard-media{position:relative;display:block;aspect-ratio:4/3;background:#F2F4F6;overflow:hidden}
-  .pcard-media img{width:100%;height:100%;object-fit:cover}
-  .badge{position:absolute;top:12px;left:12px;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:4px 8px;border-radius:4px;line-height:1.2}
-  .badge-best{background:var(--blue);color:#fff}
-  .badge-hot{background:var(--ink);color:#fff}
-  .badge-soft{background:#fff;color:var(--ink-2);border:1px solid var(--line)}
-  .pcard-body{padding:16px 16px 14px;display:flex;flex-direction:column;flex:1}
-  .pkind{font-size:12px;font-weight:700;color:var(--blue);margin:0 0 4px;letter-spacing:-.005em;line-height:1.3}
-  .pcard h3{font-size:17px;font-weight:800;margin:0;letter-spacing:-.02em;line-height:1.35}
-  .pspec{font-size:13px;color:var(--sub);margin:6px 0 0;line-height:1.45}
-  .pprice{font-size:19px;font-weight:800;margin:12px 0 0;letter-spacing:-.02em;line-height:1.3}
-  .pprice-inq{font-size:16px;font-weight:700;color:var(--sub)}
-  .pcard-links{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:600}
-  .pcard-links a{text-decoration:none;color:var(--body)}
-  .pcard-links a:hover{color:var(--blue)}
-  .pcard-links a:last-child{color:var(--blue)}
-
-  /* ── 용지·후가공 ── */
-  .paper-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
-  .paper-media{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F2F4F6;aspect-ratio:16/9}
-  .paper-media img{width:100%;height:100%;object-fit:cover}
-  .plist{list-style:none;margin:24px 0 0;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .plist li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border-top:1px solid var(--line-soft)}
-  .plist li:first-child{border-top:0}
-  .plist strong{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
-  .plist span{display:block;font-size:13.5px;color:var(--sub);margin-top:3px;line-height:1.45}
-  .plist em{font-style:normal;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);
-    padding:5px 9px;border-radius:5px;white-space:nowrap;flex:none;line-height:1.2}
-  .plist em.plist-inq{color:var(--body);background:var(--soft);border:1px solid var(--line)}
-
-  /* ── 가격표 ── */
-  .ptable{width:100%;border-collapse:collapse;table-layout:auto}
-  .ptable caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-  .ptable thead th{background:var(--soft);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);
-    text-align:left;font-size:14px;font-weight:700;color:var(--body);padding:14px 16px;line-height:1.4}
-  .ptable tbody td{padding:17px 16px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2);vertical-align:middle;line-height:1.5}
-  .ptable tbody td strong{color:var(--ink);font-weight:700}
-  .ptable th:nth-child(3),.ptable td:nth-child(3){text-align:center;white-space:nowrap}
-  .ptable td:nth-child(4){color:var(--sub);font-size:14px}
-  .ptable .price{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
-  .ptable .price-inq{font-size:14.5px;font-weight:700;color:var(--sub)}
-  .price-notes{margin-top:16px;background:var(--soft);border:1px solid var(--line);border-radius:8px;
-    padding:14px 16px;font-size:13.5px;color:var(--sub);line-height:1.65}
-  .price-notes p{margin:0}
-  .price-notes p + p{margin-top:2px}
-
-  /* ── 진행 순서 ── */
-  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-  .steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 20px}
-  .step-num{display:block;font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.05em;line-height:1}
-  .steps h3{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:14px 0 8px;line-height:1.35}
-  .steps p{font-size:14px;color:var(--sub);line-height:1.65;margin:0}
-
-  /* ── FAQ ── */
-  .faq{border-top:1px solid var(--ink)}
-  .faq details{border-bottom:1px solid var(--line)}
-  .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
-    padding:20px 4px;font-size:16px;font-weight:700;letter-spacing:-.02em;cursor:pointer;line-height:1.45;color:var(--ink)}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:'+';font-size:22px;font-weight:400;line-height:1;color:#8B95A1;flex:none;width:22px;text-align:center}
-  .faq details[open] summary::after{content:'−'}
-  .faq summary:hover{color:var(--blue)}
-  .faq details p{margin:0;padding:0 4px 22px;font-size:15px;color:var(--body);line-height:1.7}
-
-  /* ── 문의 CTA ── */
-  .contact{background:var(--ink);color:#fff;padding:64px 0}
-  .contact-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
-  .contact-tag{font-size:14px;font-weight:700;color:#8FB3FF;margin:0;letter-spacing:.01em}
-  .contact h2{color:#fff;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.35;margin:12px 0 18px;word-break:keep-all}
-  .contact-tel{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;
-    font-size:clamp(34px,4.4vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
-  .contact-tel svg{flex:none;color:#8FB3FF}
-  .contact-tel:hover{color:#8FB3FF}
-  .contact-hours{font-size:14px;color:#9AA4B2;margin:12px 0 0;line-height:1.6}
-  .contact-btns{display:flex;flex-direction:column;gap:10px}
-  .contact-btns .btn{width:100%}
-  .contact-note{font-size:12.5px;color:#9AA4B2;margin:4px 0 0;line-height:1.6}
-
-  /* ── 푸터 ── */
-  .foot{background:#fff;border-top:1px solid var(--line);padding:36px 0 44px}
-  .foot-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-  .foot-nav{display:flex;flex-wrap:wrap;gap:8px 20px}
-  .foot-nav a{font-size:14px;font-weight:600;color:var(--body);text-decoration:none}
-  .foot-nav a:hover{color:var(--blue)}
-  .foot-info{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);line-height:1.8}
-  .foot-info p{margin:0}
-  .foot-info a{color:var(--body);text-decoration:none}
-  .foot-info a:hover{color:var(--blue)}
-  .foot-bottom{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .foot-legal{display:flex;flex-wrap:wrap;gap:8px 18px}
-  .foot-legal a{font-size:13px;font-weight:600;color:var(--body);text-decoration:none}
-  .foot-legal a:hover{color:var(--blue)}
-  .foot-copy{font-size:13px;color:#8B95A1;margin:0}
-
-  /* ── 반응형 ── */
-  @media (max-width:1023px){
-    .gnav{display:none}
-    .hdr-sample{display:none}
-    .menu-btn{display:inline-flex}
-    .mnav{display:block}
-    .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .hdr-in{gap:12px}
-  }
-  @media (max-width:900px){
-    .hero{padding:32px 0 44px}
-    .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
-    .hero-sub{max-width:none}
-    .cats-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}
-    .paper-grid{grid-template-columns:minmax(0,1fr);gap:28px}
-    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .contact-in{grid-template-columns:minmax(0,1fr);gap:28px}
-    .contact-btns{max-width:340px}
-  }
-  @media (max-width:700px){
-    .sec{padding:48px 0}
-    .sec-head{margin-bottom:20px}
-    .ptable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-    .ptable,.ptable tbody,.ptable tr,.ptable td{display:block;width:100%}
-    .ptable tr{border:1px solid var(--line);border-radius:10px;padding:4px 14px 8px;margin-bottom:10px}
-    .ptable tbody td{border-bottom:0;padding:7px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:right;font-size:14px}
-    .ptable tbody td::before{content:attr(data-label);font-size:12.5px;color:var(--sub);flex:none;text-align:left}
-    .ptable tbody td:first-child{padding:14px 0 8px;margin-bottom:2px;border-bottom:1px solid var(--line-soft);justify-content:flex-start;text-align:left}
-    .ptable tbody td:first-child::before{content:none}
-    .ptable tbody td:first-child strong{font-size:16px}
-    .ptable th:nth-child(3),.ptable td:nth-child(3){text-align:right}
-    .ptable td:nth-child(4){font-size:13.5px}
-  }
-  @media (max-width:600px){
-    .wrap{padding:0 16px}
-    .topbar .wrap{padding:8px 16px;font-size:12px}
-    .hero h1{font-size:29px}
-    .hero-sub{font-size:15.5px}
-    .hero-btns{margin-top:24px}
-    .hero-btns .btn{width:100%}
-    .trust{margin-top:28px;padding-top:20px;flex-direction:column;gap:10px}
-    .cats{padding:24px 0}
-    .cat-th{max-width:84px}
-    .cat strong{font-size:13.5px;margin-top:10px}
-    .cat span.cat-sub{font-size:11.5px}
-    .pgrid{gap:12px}
-    .pcard-body{padding:12px 12px 10px}
-    .pkind{font-size:11px}
-    .pcard h3{font-size:15px}
-    .pspec{font-size:12px}
-    .pprice{font-size:16px;margin-top:10px}
-    .pprice-inq{font-size:14px}
-    .pcard-links{font-size:12px;padding-top:10px;margin-top:12px}
-    .badge{top:8px;left:8px;font-size:10.5px;padding:3px 6px}
-    .plist li{padding:13px 14px}
-    .plist strong{font-size:14.5px}
-    .plist span{font-size:12.5px}
-    .steps{gap:10px}
-    .steps li{padding:18px 14px}
-    .steps h3{font-size:15px;margin:12px 0 6px}
-    .steps p{font-size:13px}
-    .faq summary{padding:16px 2px;font-size:15px}
-    .faq details p{padding:0 2px 18px;font-size:14px}
-    .contact{padding:48px 0}
-    .contact-btns{max-width:none}
-    .foot{padding:28px 0 36px}
-    .foot-info{font-size:12.5px}
-  }
-  @media (max-width:400px){
-    .logo-txt{font-size:19px}
-    .contact h2{font-size:23px}
-    .logo-mark{width:30px;height:30px;border-radius:8px}
-    .hdr-tel{font-size:14.5px}
-    .hdr-right{gap:10px}
-    .pcard-links a{font-size:11.5px}
-  }
-</style>
+<link rel="stylesheet" href="./assets/shop.css">
+<script src="./assets/shop.js" defer></script>
 </head>
+
 <body>
 
 <!-- 최상단 안내 바 -->
@@ -321,7 +37,7 @@
 <!-- 헤더 -->
 <header class="hdr" id="top">
   <div class="wrap hdr-in">
-    <a class="logo" href="#top" aria-label="명함딸깍 홈">
+    <a class="logo" href="./" aria-label="명함딸깍 홈">
       <span class="logo-mark" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="3" stroke="#fff" stroke-width="1.9"/><circle cx="8" cy="12" r="2" fill="#fff"/><rect x="12" y="9.6" width="6.5" height="1.8" rx=".9" fill="#fff"/><rect x="12" y="13" width="4.5" height="1.8" rx=".9" fill="#fff"/></svg>
       </span>
@@ -329,20 +45,22 @@
     </a>
 
     <nav class="gnav" aria-label="주메뉴">
-      <a href="#p-card">명함</a>
-      <a href="#p-banner">현수막·배너</a>
-      <a href="#p-flyer">전단지</a>
-      <a href="#p-sticker">스티커</a>
-      <a href="#paper">용지·후가공</a>
-      <a href="#contact">견적·문의</a>
+      <a href="./products/card/">명함</a>
+      <a href="./products/banner/">현수막</a>
+      <a href="./products/xbanner/">배너</a>
+      <a href="./products/flyer/">전단지</a>
+      <a href="./products/sticker/">스티커</a>
+      <a href="./price/">가격표</a>
+      <a href="./sample/">샘플 체험</a>
+      <a class="gnav-cta" href="./order/">주문·문의</a>
     </nav>
 
     <div class="hdr-right">
-      <a class="btn btn-outline btn-sm hdr-sample" href="./sample/">명함 샘플 체험</a>
       <a class="hdr-tel" href="tel:16881825" data-tel aria-label="전화 1688-1825">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3.5h2.9l1.5 3.7-1.9 1.4a12.5 12.5 0 0 0 6.3 6.3l1.4-1.9 3.7 1.5v2.9a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
         <span data-phone>1688-1825</span>
       </a>
+      <a class="btn btn-primary btn-sm hdr-cta" href="./order/">주문</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
@@ -351,16 +69,18 @@
 
   <!-- 모바일 메뉴 -->
   <nav class="mnav" id="mnav" aria-label="모바일 메뉴" hidden>
-    <a class="mnav-link" href="#p-card">명함</a>
-    <a class="mnav-link" href="#p-banner">현수막·배너</a>
-    <a class="mnav-link" href="#p-flyer">전단지</a>
-    <a class="mnav-link" href="#p-sticker">스티커</a>
-    <a class="mnav-link" href="#paper">용지·후가공</a>
-    <a class="mnav-link" href="#price">가격 안내</a>
-    <a class="mnav-link" href="#contact">견적·문의</a>
+    <a class="mnav-link" href="./products/card/">명함</a>
+    <a class="mnav-link" href="./products/banner/">현수막</a>
+    <a class="mnav-link" href="./products/xbanner/">배너</a>
+    <a class="mnav-link" href="./products/flyer/">전단지</a>
+    <a class="mnav-link" href="./products/sticker/">스티커</a>
+    <a class="mnav-link" href="./price/">가격표</a>
+    <a class="mnav-link" href="./sample/">샘플 체험</a>
+    <a class="mnav-link" href="./order/">주문·문의</a>
     <div class="mnav-btns">
-      <a class="btn btn-outline" href="./sample/">명함 샘플 체험</a>
       <a class="btn btn-primary" href="tel:16881825" data-tel>전화 상담 <span data-phone>1688-1825</span></a>
+      <a class="btn btn-outline" href="./order/">주문·문의</a>
+      <a class="btn btn-outline" href="./sample/">명함 샘플 체험</a>
     </div>
   </nav>
 </header>
@@ -375,7 +95,7 @@
         <p class="hero-sub">용지 선택부터 인쇄·배송까지 중간 마진 없이 합리적인 단가로 제작합니다.</p>
         <div class="hero-btns">
           <a class="btn btn-primary btn-lg" href="./sample/">명함 샘플 만들어 보기</a>
-          <a class="btn btn-outline btn-lg" href="#contact">전화·문자 견적 문의</a>
+          <a class="btn btn-outline btn-lg" href="./price/">가격표 보기</a>
         </div>
         <ul class="trust">
           <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#EEF4FF"/><path d="M6.4 10.3l2.3 2.3 4.8-5" stroke="#1A56DB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>소량 100매부터 제작</li>
@@ -389,150 +109,89 @@
     </div>
   </section>
 
-  <!-- 카테고리 바 -->
-  <section class="cats" aria-label="카테고리">
-    <div class="wrap cats-grid">
-      <a class="cat" href="#p-card">
-        <span class="cat-th"><img src="./assets/shop/cat-card.jpg" alt="명함 용지 샘플" width="800" height="600"></span>
-        <strong>명함</strong><span class="cat-sub">100매부터</span>
-      </a>
-      <a class="cat" href="#p-banner">
-        <span class="cat-th"><img src="./assets/shop/cat-banner.jpg" alt="매장용 현수막" width="800" height="600"></span>
-        <strong>현수막</strong><span class="cat-sub">매장·행사용</span>
-      </a>
-      <a class="cat" href="#p-xbanner">
-        <span class="cat-th"><img src="./assets/shop/cat-xbanner.jpg" alt="입간판용 X배너" width="800" height="600"></span>
-        <strong>X배너</strong><span class="cat-sub">거치대 포함</span>
-      </a>
-      <a class="cat" href="#p-flyer">
-        <span class="cat-th"><img src="./assets/shop/cat-flyer.jpg" alt="전단지·리플렛" width="800" height="600"></span>
-        <strong>전단지</strong><span class="cat-sub">A4·A5 양면</span>
-      </a>
-      <a class="cat" href="#p-sticker">
-        <span class="cat-th"><img src="./assets/shop/cat-sticker.jpg" alt="코팅 스티커" width="800" height="600"></span>
-        <strong>스티커</strong><span class="cat-sub">원형·사각</span>
-      </a>
-      <a class="cat" href="./sample/">
-        <span class="cat-th cat-th-icon" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="12" r="2" fill="currentColor"/><rect x="12" y="9.6" width="6.5" height="1.8" rx=".9" fill="currentColor"/><rect x="12" y="13" width="4.5" height="1.8" rx=".9" fill="currentColor"/></svg>
-        </span>
-        <strong>명함 샘플 체험</strong><span class="cat-sub">온라인에서 바로</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 제작 상품 -->
-  <section class="sec" id="products" aria-labelledby="products-h">
+  <!-- 베스트 5상품 -->
+  <section class="sec" id="best" aria-labelledby="best-h">
     <div class="wrap">
       <div class="sec-head">
         <div>
           <p class="eyebrow">제작 상품</p>
-          <h2 id="products-h">많이 찾는 제작 상품</h2>
+          <h2 id="best-h">많이 찾는 제품 다섯 가지</h2>
         </div>
-        <a class="sec-more" href="#contact">견적 문의
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+        <a class="sec-more" href="./price/">전체 가격표 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-
-      <div class="pgrid">
-        <article class="pcard" id="p-card" data-item="0">
-          <a class="pcard-media" href="./sample/" aria-label="고급 코팅 명함 샘플 만들어 보기">
+      <div class="best-grid">
+        <article class="pcard" data-item="0">
+          <a class="pcard-media" href="./products/card/" aria-label="명함 상세 보기">
             <img src="./assets/shop/cat-card.jpg" alt="고급 코팅 명함 용지 샘플" width="800" height="600" loading="lazy">
-            <span class="badge badge-best">BEST</span>
           </a>
           <div class="pcard-body">
             <p class="pkind">고급 코팅</p>
             <h3 data-field="name">명함</h3>
             <p class="pspec" data-field="spec">1,000매 · 양면·컬러 기준</p>
-            <p class="pprice" data-field="price">15,000원</p>
+            <p class="pprice"><small>시작가</small><span data-field="price">15,000원</span></p>
             <div class="pcard-links">
-              <a href="#price">자세히 보기</a>
-              <a href="#contact">견적 문의</a>
+              <a href="./products/card/">자세히 보기</a>
+              <a href="./order/?item=%EB%AA%85%ED%95%A8">주문 문의</a>
             </div>
           </div>
         </article>
-
-        <article class="pcard" id="p-papercard">
-          <a class="pcard-media" href="#paper" aria-label="무코팅·수입지 명함 용지 안내 보기">
-            <img src="./assets/shop/paper-closeup.jpg" alt="두꺼운 명함 용지 단면과 형압 질감" width="1000" height="562" loading="lazy">
-            <span class="badge badge-soft">수입지</span>
-          </a>
-          <div class="pcard-body">
-            <p class="pkind">무코팅 · 수입지</p>
-            <h3>명함</h3>
-            <p class="pspec">반누보 · 랑데뷰 등 용지별 견적</p>
-            <p class="pprice pprice-inq">별도 문의</p>
-            <div class="pcard-links">
-              <a href="#paper">자세히 보기</a>
-              <a href="#contact">견적 문의</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="pcard" id="p-banner" data-item="1">
-          <a class="pcard-media" href="#contact" aria-label="매장용 현수막 견적 문의">
+        <article class="pcard" data-item="1">
+          <a class="pcard-media" href="./products/banner/" aria-label="현수막 상세 보기">
             <img src="./assets/shop/cat-banner.jpg" alt="매장 앞에 걸린 현수막" width="800" height="600" loading="lazy">
-            <span class="badge badge-hot">인기</span>
           </a>
           <div class="pcard-body">
             <p class="pkind">매장용</p>
             <h3 data-field="name">현수막</h3>
             <p class="pspec" data-field="spec">3m × 0.7m ~ 0.9m</p>
-            <p class="pprice" data-field="price">25,000원</p>
+            <p class="pprice"><small>시작가</small><span data-field="price">25,000원</span></p>
             <div class="pcard-links">
-              <a href="#price">자세히 보기</a>
-              <a href="#contact">견적 문의</a>
+              <a href="./products/banner/">자세히 보기</a>
+              <a href="./order/?item=%ED%98%84%EC%88%98%EB%A7%89">주문 문의</a>
             </div>
           </div>
         </article>
-
-        <article class="pcard" id="p-xbanner" data-item="2">
-          <a class="pcard-media" href="#contact" aria-label="입간판용 X배너 견적 문의">
+        <article class="pcard is-wide-sm" data-item="2">
+          <a class="pcard-media" href="./products/xbanner/" aria-label="배너 상세 보기">
             <img src="./assets/shop/cat-xbanner.jpg" alt="쇼룸 입구에 세워진 X배너 스탠드" width="800" height="600" loading="lazy">
-            <span class="badge badge-hot">인기</span>
           </a>
           <div class="pcard-body">
             <p class="pkind">입간판용</p>
             <h3 data-field="name">배너</h3>
             <p class="pspec" data-field="spec">실내용 X배너 세트</p>
-            <p class="pprice" data-field="price">35,000원</p>
+            <p class="pprice"><small>시작가</small><span data-field="price">35,000원</span></p>
             <div class="pcard-links">
-              <a href="#price">자세히 보기</a>
-              <a href="#contact">견적 문의</a>
+              <a href="./products/xbanner/">자세히 보기</a>
+              <a href="./order/?item=%EB%B0%B0%EB%84%88">주문 문의</a>
             </div>
           </div>
         </article>
-
-        <article class="pcard" id="p-flyer" data-item="3">
-          <a class="pcard-media" href="#contact" aria-label="전단지 견적 문의">
+        <article class="pcard is-wide" data-item="3">
+          <a class="pcard-media" href="./products/flyer/" aria-label="전단지 상세 보기">
             <img src="./assets/shop/cat-flyer.jpg" alt="펼쳐 놓은 전단지와 리플렛" width="800" height="600" loading="lazy">
-            <span class="badge badge-best">BEST</span>
           </a>
           <div class="pcard-body">
             <p class="pkind">A4 · A5 양면</p>
             <h3 data-field="name">전단지</h3>
             <p class="pspec" data-field="spec">A5 · 4,000장</p>
-            <p class="pprice" data-field="price">79,000원</p>
+            <p class="pprice"><small>시작가</small><span data-field="price">79,000원</span></p>
             <div class="pcard-links">
-              <a href="#price">자세히 보기</a>
-              <a href="#contact">견적 문의</a>
+              <a href="./products/flyer/">자세히 보기</a>
+              <a href="./order/?item=%EC%A0%84%EB%8B%A8%EC%A7%80">주문 문의</a>
             </div>
           </div>
         </article>
-
-        <article class="pcard" id="p-sticker" data-item="4">
-          <a class="pcard-media" href="#contact" aria-label="스티커 견적 문의">
+        <article class="pcard is-wide" data-item="4">
+          <a class="pcard-media" href="./products/sticker/" aria-label="스티커 상세 보기">
             <img src="./assets/shop/cat-sticker.jpg" alt="원형·사각 코팅 스티커 롤과 시트" width="800" height="600" loading="lazy">
-            <span class="badge badge-hot">인기</span>
           </a>
           <div class="pcard-body">
             <p class="pkind">원형 · 사각 코팅</p>
             <h3 data-field="name">스티커</h3>
             <p class="pspec" data-field="spec">5×5cm 원형 · 1,000매</p>
-            <p class="pprice" data-field="price">19,000원</p>
+            <p class="pprice"><small>시작가</small><span data-field="price">19,000원</span></p>
             <div class="pcard-links">
-              <a href="#price">자세히 보기</a>
-              <a href="#contact">견적 문의</a>
+              <a href="./products/sticker/">자세히 보기</a>
+              <a href="./order/?item=%EC%8A%A4%ED%8B%B0%EC%BB%A4">주문 문의</a>
             </div>
           </div>
         </article>
@@ -540,15 +199,15 @@
     </div>
   </section>
 
-  <!-- 용지 · 후가공 -->
+  <!-- 용지 · 인쇄 품질 -->
   <section class="sec sec-soft" id="paper" aria-labelledby="paper-h">
     <div class="wrap paper-grid">
       <div class="paper-media">
         <img src="./assets/shop/paper-closeup.jpg" alt="두꺼운 명함 용지 단면과 형압·금박 질감" width="1000" height="562" loading="lazy">
       </div>
       <div class="paper-info">
-        <p class="eyebrow">용지 · 후가공</p>
-        <h2 id="paper-h">명함 용지 · 후가공 안내</h2>
+        <p class="eyebrow">용지 · 인쇄 품질</p>
+        <h2 id="paper-h">용지와 인쇄 품질 안내</h2>
         <p class="sec-sub">용지와 후가공에 따라 명함의 첫인상이 달라집니다. 용도에 맞는 재질을 추천해 드립니다.</p>
         <ul class="plist">
           <li>
@@ -572,109 +231,38 @@
     </div>
   </section>
 
-  <!-- 가격 안내 -->
-  <section class="sec" id="price" aria-labelledby="price-h">
+  <!-- 주문 3단계 -->
+  <section class="sec" id="process" aria-labelledby="process-h">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow">가격 안내</p>
-          <h2 id="price-h">가격 한눈에 보기</h2>
+          <p class="eyebrow">주문 방법</p>
+          <h2 id="process-h">주문은 세 단계면 됩니다</h2>
         </div>
-      </div>
-
-      <table class="ptable">
-        <caption>품목별 기본 규격과 제작 단가</caption>
-        <thead>
-          <tr>
-            <th scope="col">품목</th>
-            <th scope="col">기본 규격 · 수량</th>
-            <th scope="col">제작 단가</th>
-            <th scope="col">비고</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-item="0">
-            <td data-label="품목"><strong data-field="name">명함</strong></td>
-            <td data-label="기본 규격 · 수량" data-field="spec">1,000매 · 양면·컬러 기준</td>
-            <td data-label="제작 단가"><strong class="price" data-field="price">15,000원</strong></td>
-            <td data-label="비고">고급 코팅 · 시안 포함</td>
-          </tr>
-          <tr>
-            <td data-label="품목"><strong>무코팅·수입지 명함</strong></td>
-            <td data-label="기본 규격 · 수량">반누보 · 랑데뷰 등</td>
-            <td data-label="제작 단가"><span class="price-inq">별도 문의</span></td>
-            <td data-label="비고">용지 · 수량별 견적</td>
-          </tr>
-          <tr data-item="1">
-            <td data-label="품목"><strong data-field="name">현수막</strong></td>
-            <td data-label="기본 규격 · 수량" data-field="spec">3m × 0.7m ~ 0.9m</td>
-            <td data-label="제작 단가"><strong class="price" data-field="price">25,000원</strong></td>
-            <td data-label="비고">매장 · 행사용</td>
-          </tr>
-          <tr data-item="2">
-            <td data-label="품목"><strong data-field="name">배너</strong></td>
-            <td data-label="기본 규격 · 수량" data-field="spec">실내용 X배너 세트</td>
-            <td data-label="제작 단가"><strong class="price" data-field="price">35,000원</strong></td>
-            <td data-label="비고">거치대 포함 세트</td>
-          </tr>
-          <tr data-item="3">
-            <td data-label="품목"><strong data-field="name">전단지</strong></td>
-            <td data-label="기본 규격 · 수량" data-field="spec">A5 · 4,000장</td>
-            <td data-label="제작 단가"><strong class="price" data-field="price">79,000원</strong></td>
-            <td data-label="비고">양면 컬러 인쇄</td>
-          </tr>
-          <tr data-item="4">
-            <td data-label="품목"><strong data-field="name">스티커</strong></td>
-            <td data-label="기본 규격 · 수량" data-field="spec">5×5cm 원형 · 1,000매</td>
-            <td data-label="제작 단가"><strong class="price" data-field="price">19,000원</strong></td>
-            <td data-label="비고">코팅 마감</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="price-notes">
-        <p data-price-note>표기 가격은 시작가이며 수량·재질·후가공에 따라 달라집니다.</p>
-        <p>부가세·디자인비·배송비는 주문 조건에 따라 안내드리며, 정확한 금액은 전화·문자로 확정 견적을 드립니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 진행 순서 -->
-  <section class="sec sec-soft" id="process" aria-labelledby="process-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow">진행 순서</p>
-          <h2 id="process-h">제작 진행 순서</h2>
-        </div>
+        <a class="sec-more" href="./order/">주문·문의 하기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <ol class="steps">
-        <li>
+        <li data-step="0">
           <span class="step-num">01</span>
-          <h3>상담·견적</h3>
-          <p>전화·문자로 품목과 수량, 용도를 알려 주시면 알맞은 견적을 안내해 드립니다.</p>
+          <h3 data-field="title">전화·문자로 주문</h3>
+          <p data-field="desc">연락 주시면 필요한 것부터 하나씩 알려 드려요. 샘플에서 고른 디자인을 말씀하셔도 됩니다.</p>
         </li>
-        <li>
+        <li data-step="1">
           <span class="step-num">02</span>
-          <h3>시안 확인</h3>
-          <p>주문 내용으로 시안을 만들어 보내 드리고, 원하시는 부분을 수정해 드립니다.</p>
+          <h3 data-field="title">시안 확인</h3>
+          <p data-field="desc">디자인까지 맡기면 업태에 맞는 로고와 캐릭터가 포함됩니다.</p>
         </li>
-        <li>
+        <li data-step="2">
           <span class="step-num">03</span>
-          <h3>인쇄·후가공</h3>
-          <p>시안 확정 후 용지와 규격에 맞춰 인쇄하고 코팅·후가공을 진행합니다.</p>
-        </li>
-        <li>
-          <span class="step-num">04</span>
-          <h3>검수·배송</h3>
-          <p>인쇄 상태를 확인한 뒤 전국 택배로 안전하게 발송합니다.</p>
+          <h3 data-field="title">인쇄·배송</h3>
+          <p data-field="desc">확정된 시안 그대로 받으실 주소로 보내 드립니다.</p>
         </li>
       </ol>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="sec" id="faq" aria-labelledby="faq-h">
+  <section class="sec sec-soft" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -706,46 +294,48 @@
       </div>
     </div>
   </section>
-
-  <!-- 문의 CTA -->
-  <section class="contact" id="contact" aria-labelledby="contact-h">
-    <div class="wrap contact-in">
-      <div class="contact-copy">
-        <p class="contact-tag">견적 문의 · 제작 상담</p>
-        <h2 id="contact-h">필요한 홍보물, 전화·문자로 문의하세요.</h2>
-        <a class="contact-tel" href="tel:16881825" data-tel aria-label="전화 1688-1825 걸기">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3.5h2.9l1.5 3.7-1.9 1.4a12.5 12.5 0 0 0 6.3 6.3l1.4-1.9 3.7 1.5v2.9a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          <span data-phone>1688-1825</span>
-        </a>
-        <p class="contact-hours">운영시간 평일 09:00 ~ 18:00 · 문자·이메일 상시 접수</p>
-      </div>
-      <div class="contact-btns">
-        <a class="btn btn-primary btn-lg" href="tel:16881825" data-tel>전화로 상담하기</a>
-        <a class="btn btn-dark-outline btn-lg" href="sms:16881825" data-sms>문자로 문의하기</a>
-        <a class="btn btn-dark-outline btn-lg" href="./sample/">명함 샘플 체험하기</a>
-        <p class="contact-note" data-sample-note>설치 없이 바로 열려요. 가입도 횟수 제한도 없이 누구나 자유롭게 체험해 보세요.</p>
-      </div>
-    </div>
-  </section>
 </main>
+
+<!-- 문의 CTA -->
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact-in">
+    <div class="contact-copy">
+      <p class="contact-tag">견적 문의 · 제작 상담</p>
+      <h2 id="contact-h">필요한 홍보물, 전화·문자로 문의하세요.</h2>
+      <a class="contact-tel" href="tel:16881825" data-tel aria-label="전화 1688-1825 걸기">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3.5h2.9l1.5 3.7-1.9 1.4a12.5 12.5 0 0 0 6.3 6.3l1.4-1.9 3.7 1.5v2.9a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span data-phone>1688-1825</span>
+      </a>
+      <p class="contact-hours">운영시간 평일 09:00 ~ 18:00 · 문자·이메일 상시 접수</p>
+    </div>
+    <div class="contact-btns">
+      <a class="btn btn-primary btn-lg" href="tel:16881825" data-tel>전화로 상담하기</a>
+      <a class="btn btn-dark-outline btn-lg" href="sms:16881825" data-sms>문자로 문의하기</a>
+      <a class="btn btn-dark-outline btn-lg" href="./sample/">명함 샘플 체험하기</a>
+      <p class="contact-note" data-sample-note>설치 없이 바로 열려요. 가입도 횟수 제한도 없이 누구나 자유롭게 체험해 보세요.</p>
+    </div>
+  </div>
+</section>
 
 <!-- 푸터 -->
 <footer class="foot">
   <div class="wrap">
     <div class="foot-top">
-      <a class="logo" href="#top" aria-label="명함딸깍 홈">
+      <a class="logo" href="./" aria-label="명함딸깍 홈">
         <span class="logo-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="3" stroke="#fff" stroke-width="1.9"/><circle cx="8" cy="12" r="2" fill="#fff"/><rect x="12" y="9.6" width="6.5" height="1.8" rx=".9" fill="#fff"/><rect x="12" y="13" width="4.5" height="1.8" rx=".9" fill="#fff"/></svg>
         </span>
         <span class="logo-txt">명함딸깍</span>
       </a>
       <nav class="foot-nav" aria-label="바로가기">
-        <a href="#products">제작 상품</a>
-        <a href="#paper">용지·후가공</a>
-        <a href="#price">가격 안내</a>
-        <a href="#process">진행 순서</a>
-        <a href="#faq">자주 묻는 질문</a>
-        <a href="./sample/">명함 샘플</a>
+        <a href="./products/card/">명함</a>
+        <a href="./products/banner/">현수막</a>
+        <a href="./products/xbanner/">배너</a>
+        <a href="./products/flyer/">전단지</a>
+        <a href="./products/sticker/">스티커</a>
+        <a href="./price/">가격표</a>
+        <a href="./sample/">샘플 체험</a>
+        <a href="./order/">주문·문의</a>
       </nav>
     </div>
     <div class="foot-info">
@@ -764,85 +354,5 @@
   </div>
 </footer>
 
-<script>
-(function(){
-  'use strict';
-
-  /* ── 모바일 메뉴 ── */
-  var menuBtn = document.getElementById('menuBtn');
-  var mnav = document.getElementById('mnav');
-  function setMenu(open){
-    if(!menuBtn || !mnav) return;
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
-    mnav.hidden = !open;
-    document.documentElement.classList.toggle('menu-open', open);
-  }
-  if(menuBtn && mnav){
-    menuBtn.addEventListener('click', function(){ setMenu(mnav.hidden); });
-    mnav.addEventListener('click', function(e){
-      if(e.target.closest && e.target.closest('a')) setMenu(false);
-    });
-    document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape' && !mnav.hidden) setMenu(false);
-    });
-    window.addEventListener('resize', function(){
-      if(window.innerWidth >= 1024 && !mnav.hidden) setMenu(false);
-    });
-  }
-
-  /* ── content.json 연동 (품목 이름·규격·가격, 전화번호, 안내문) ── */
-  function setText(el, v){
-    if(el && v != null && String(v).trim() !== '') el.textContent = v;
-  }
-
-  function applyContent(c){
-    if(!c) return;
-
-    var items = Array.isArray(c.items) ? c.items : [];
-    items.forEach(function(it, i){
-      if(!it) return;
-      var nodes = document.querySelectorAll('[data-item="' + i + '"] [data-field]');
-      for(var n=0; n<nodes.length; n++){
-        var field = nodes[n].getAttribute('data-field');
-        if(it[field] != null && String(it[field]).trim() !== '') nodes[n].textContent = it[field];
-      }
-    });
-
-    var ct = c.contact || {};
-    var phone = (ct.phone || '').trim();
-    if(phone){
-      var digits = phone.replace(/[^0-9]/g, '');
-      document.querySelectorAll('[data-phone]').forEach(function(el){ el.textContent = phone; });
-      document.querySelectorAll('[data-tel]').forEach(function(el){ el.setAttribute('href', 'tel:' + digits); });
-      document.querySelectorAll('[data-sms]').forEach(function(el){ el.setAttribute('href', 'sms:' + digits); });
-    }
-    if(ct.email){
-      var mail = ct.email.trim();
-      document.querySelectorAll('[data-mail]').forEach(function(el){
-        el.setAttribute('href', 'mailto:' + mail);
-        el.textContent = mail;
-      });
-    }
-
-    var nt = c.notices || {};
-    document.querySelectorAll('[data-price-note]').forEach(function(el){ setText(el, nt.priceNote); });
-    document.querySelectorAll('[data-sample-note]').forEach(function(el){ setText(el, nt.sampleNote); });
-  }
-
-  fetch('content.json', {cache:'no-store'})
-    .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
-    .then(applyContent)
-    .catch(function(){ /* 기본값 유지 */ });
-})();
-</script>
-<script>
-/* PWA 서비스 워커 등록 */
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function(){
-    navigator.serviceWorker.register('sw.js').catch(function(){});
-  });
-}
-</script>
 </body>
 </html>
