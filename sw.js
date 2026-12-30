@@ -5,7 +5,7 @@
    - 범위: sw.js 가 있는 폴더(./) 하위 전체 (sample/ 포함) */
 'use strict';
 
-var VERSION = 'myeongham-ddalggak-v2-2026-12-30';
+var VERSION = 'myeongham-ddalggak-v3-2026-12-30';
 var CACHE = 'myeongham-ddalggak-cache-' + VERSION;
 
 var PRECACHE = [
@@ -17,7 +17,14 @@ var PRECACHE = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './sample/',
-  './sample/index.html'
+  './sample/index.html',
+  './assets/shop/hero-cards.jpg',
+  './assets/shop/cat-card.jpg',
+  './assets/shop/cat-banner.jpg',
+  './assets/shop/cat-xbanner.jpg',
+  './assets/shop/cat-flyer.jpg',
+  './assets/shop/cat-sticker.jpg',
+  './assets/shop/paper-closeup.jpg'
 ];
 
 var SCOPE = new URL('./', self.location.href).href;
