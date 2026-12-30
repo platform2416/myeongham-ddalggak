@@ -303,6 +303,44 @@
   .sfoot a:hover{text-decoration:underline}
   .sfoot .tohome{color:var(--gold)}
 
+  /* ── 선택한 디자인 슬라이드업 미리보기 시트 ── */
+  .pickSheet{position:fixed; inset:0; z-index:150; display:none}
+  .pickSheet.show{display:block}
+  .pickSheet .psBack{position:absolute; inset:0; background:rgba(3,6,11,.74);
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); opacity:0; transition:opacity .3s ease}
+  .pickSheet.open .psBack{opacity:1}
+  .pickSheet .psPanel{position:absolute; left:0; right:0; bottom:0; margin:0 auto; width:100%; max-width:520px;
+    max-height:88vh; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+    padding:8px 16px calc(18px + env(safe-area-inset-bottom));
+    border-radius:22px 22px 0 0; border:1px solid #2a3850; border-bottom:0;
+    background:linear-gradient(180deg,#141e2f 0%,#0b111b 48%,#080c14 100%);
+    box-shadow:0 -5px 0 #05080e, 0 -28px 56px -12px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.10);
+    transform:translateY(100%); transition:transform .42s cubic-bezier(.2,.9,.25,1.08); will-change:transform}
+  .pickSheet .psPanel::before{content:""; display:block; width:42px; height:4px; border-radius:99px;
+    background:#36465f; margin:6px auto 10px}
+  .pickSheet.open .psPanel{transform:translateY(0)}
+  .pickSheet.closing .psBack{opacity:0; transition-duration:.26s}
+  .pickSheet.closing .psPanel{transform:translateY(100%); transition:transform .3s cubic-bezier(.45,0,.8,.35)}
+  .psHead{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 2px 10px}
+  .psKick{font-size:11px; letter-spacing:.14em; color:var(--mut); font-weight:700}
+  .psTitle{font-size:15px; font-weight:800; color:var(--gold); letter-spacing:-.01em; white-space:nowrap;
+    padding:5px 12px; border-radius:999px; border:1px solid rgba(227,193,122,.42);
+    background:linear-gradient(180deg,rgba(227,193,122,.18),rgba(227,193,122,.04))}
+  .psStage{display:flex; flex-direction:column; gap:16px; align-items:center; width:100%; max-width:100%; min-width:0;
+    user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; perspective:1200px}
+  .psStage .scene{max-width:min(430px,100%)}
+  @keyframes psPop{
+    0%{transform:scale(.86) rotate(-2.4deg) translateY(16px); opacity:0}
+    60%{opacity:1}
+    100%{transform:scale(1) rotate(0deg) translateY(0); opacity:1}
+  }
+  .psStage.pop .card3d{animation:psPop .3s cubic-bezier(.2,1.35,.4,1) .26s backwards; transform-origin:50% 50%}
+  .psStage.scrap-shake .scene{animation:scrapShake .5s ease-out both; transform-origin:50% 50%}
+  .psStage.scrap-shake .face{filter:drop-shadow(0 0 14px rgba(255,138,122,.8))}
+  .psBtns{display:flex; gap:10px; margin-top:16px}
+  .psBtns .ghost, .psBtns .primary{width:auto; margin-top:0; flex:1 1 0; min-width:0; min-height:54px; padding:15px 10px; font-size:15px; border-radius:14px}
+  .psBtns .ghost{flex:0 0 34%}
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none !important;transition:none !important}
   }
@@ -417,6 +455,19 @@
   <span>문의·주문 <a href="tel:16881825">1688-1825</a></span>
   <a class="tohome" href="../">← 홈으로</a>
 </footer>
+
+<!-- 선택한 디자인 슬라이드업 미리보기 시트 -->
+<div class="pickSheet" id="pickSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="선택한 디자인 미리보기">
+  <div class="psBack" aria-hidden="true"></div>
+  <div class="psPanel" role="document">
+    <div class="psHead"><span class="psKick">선택한 디자인</span><b class="psTitle" id="psTitle"></b></div>
+    <div class="psStage" id="psStage"></div>
+    <div class="psBtns">
+      <button type="button" class="ghost" id="psClose">닫기</button>
+      <button type="button" class="primary" id="psUse">이 디자인으로 하기</button>
+    </div>
+  </div>
+</div>
 
 <!-- 스크랩 경고 오버레이 -->
 <div class="scrapwarn" id="scrapWarn" role="alert" aria-live="assertive" aria-hidden="true">
@@ -706,8 +757,8 @@
       + '뒤집기</button></div>'
       + '</div>';
   }
-  function bindScenes(){
-    var scenes = $('preview').querySelectorAll('.scene');
+  function bindScenes(root){
+    var scenes = (root || $('preview')).querySelectorAll('.scene');
     for(var i=0;i<scenes.length;i++){
       (function(sc){
         var c3 = sc.querySelector('.card3d');
@@ -739,6 +790,76 @@
       + sceneHTML(t, d, 1, true);
     $('step4Lead').textContent = curTax().name + ' › ' + curItem().n;
     bindScenes();
+  }
+  /* ── 선택한 디자인 슬라이드업 미리보기 시트 ── */
+  var sheetOpen = false, sheetOpener = -1, sheetCloseT = null, sheetLockY = 0;
+  function prefersReduce(){ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function tplLabel(i){
+    var t = tplOf(i);
+    return String(i+1).padStart(2,'0') + ' · ' + LAYOUT_NAME[t.layout] + ' ' + palName(i%3);
+  }
+  function lockSheetScroll(){
+    sheetLockY = window.scrollY || 0;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+  }
+  function unlockSheetScroll(){
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+  }
+  function openPickSheet(i){
+    var sh = $('pickSheet'), st = $('psStage');
+    if(!sh || !st) return;
+    var t = tplOf(i), d = data();
+    $('psTitle').textContent = tplLabel(i);
+    st.innerHTML = sceneHTML(t, d, 0, false) + sceneHTML(t, d, 1, true);
+    bindScenes(st);
+    st.classList.remove('pop'); void st.offsetWidth; st.classList.add('pop');
+    sheetOpener = i;
+    if(sheetOpen) return; /* 이미 열려 있으면 내용만 바꿔 끼운다 */
+    clearTimeout(sheetCloseT);
+    sheetOpen = true;
+    sh.classList.remove('closing');
+    sh.classList.add('show');
+    void sh.offsetWidth;
+    sh.classList.add('open');
+    sh.setAttribute('aria-hidden', 'false');
+    lockSheetScroll();
+    try{ $('psClose').focus({preventScroll:true}); }catch(e){ try{ $('psClose').focus(); }catch(_e){} }
+  }
+  function closePickSheet(after){
+    var sh = $('pickSheet');
+    if(!sh || !sheetOpen) return;
+    sheetOpen = false;
+    var opener = sheetOpener;
+    function done(){
+      if(sheetOpen) return;
+      clearTimeout(sheetCloseT);
+      sh.classList.remove('show','open','closing');
+      sh.setAttribute('aria-hidden', 'true');
+      unlockSheetScroll();
+      try{ window.scrollTo(0, sheetLockY); }catch(e){}
+      var btn = opener >= 0 ? document.querySelector('#tpls .tpl[data-i="'+opener+'"]') : null;
+      if(btn){ try{ btn.focus({preventScroll:true}); }catch(e){ try{ btn.focus(); }catch(_e){} } }
+      if(typeof after === 'function') after();
+    }
+    if(prefersReduce()){ done(); return; }
+    sh.classList.remove('open');
+    sh.classList.add('closing');
+    var panel = sh.querySelector('.psPanel'), fired = false;
+    function fin(){ if(fired) return; fired = true; done(); }
+    if(panel) panel.addEventListener('transitionend', function h(e){
+      if(e.target === panel && e.propertyName === 'transform'){ panel.removeEventListener('transitionend', h); fin(); }
+    });
+    sheetCloseT = setTimeout(fin, 340);
+  }
+  function usePickSheet(){
+    closePickSheet(function(){
+      var pv = $('preview');
+      if(!pv) return;
+      try{ pv.scrollIntoView({behavior: prefersReduce() ? 'auto' : 'smooth', block: 'start'}); }
+      catch(e){ pv.scrollIntoView(); }
+    });
   }
   function renderStyles(){
     var opts = [{n:'일러스트', l:5}, {n:'미니멀', l:0}, {n:'고급', l:3}];
@@ -797,7 +918,9 @@
     var des = t.closest('.des');
     if(des){ var v = +des.getAttribute('data-v'); state.tpl = Math.floor(state.tpl/3)*3 + v; renderDesigns(); renderTpls(); renderPreview(); save(); return; }
     var tp = t.closest('.tpl');
-    if(tp){ state.tpl = +tp.getAttribute('data-i'); renderDesigns(); renderTpls(); renderPreview(); save(); return; }
+    if(tp){ var ti = +tp.getAttribute('data-i'); state.tpl = ti; renderDesigns(); renderTpls(); renderPreview(); save(); openPickSheet(ti); return; }
+    if(t.closest('#psClose') || t.closest('.psBack')){ closePickSheet(); return; }
+    if(t.closest('#psUse')){ usePickSheet(); return; }
     var fb = t.closest('.flipbtn');
     if(fb){
       var sc = fb.closest('.scene'), inn = sc && sc.querySelector('.card3d-inner');
@@ -834,13 +957,15 @@
     return n === 'INPUT' || n === 'TEXTAREA' || n === 'SELECT' || (t.isContentEditable === true);
   }
   function scrapHit(){
-    var pv = $('preview'), tp = $('tpls');
+    var pv = $('preview'), tp = $('tpls'), ps = $('psStage');
     if(pv){ pv.classList.remove('scrap-shake'); void pv.offsetWidth; }
     if(tp){ tp.classList.remove('scrap-shake'); void tp.offsetWidth; }
+    if(ps){ ps.classList.remove('scrap-shake'); void ps.offsetWidth; }
     if(state.step === 4){
       if(pv) pv.classList.add('scrap-shake');
       if(tp) tp.classList.add('scrap-shake');
     }
+    if(ps && sheetOpen) ps.classList.add('scrap-shake');
     var w = $('scrapWarn');
     if(w){ w.classList.add('on'); w.setAttribute('aria-hidden', 'false'); }
     clearTimeout(scrapWarnT);
@@ -851,6 +976,7 @@
     scrapShakeT = setTimeout(function(){
       if(pv) pv.classList.remove('scrap-shake');
       if(tp) tp.classList.remove('scrap-shake');
+      if(ps) ps.classList.remove('scrap-shake');
     }, 520);
     try{ if(navigator.vibrate) navigator.vibrate([60,30,60]); }catch(e){}
   }
@@ -877,12 +1003,21 @@
   document.addEventListener('selectstart', function(e){
     var t = e.target;
     if(isField(t)) return;
-    if(t && t.closest && t.closest('.card, #preview, .tpls')){
+    if(t && t.closest && t.closest('.card, #preview, .tpls, #pickSheet')){
       e.preventDefault();
       scrapHit();
     }
   });
   document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && sheetOpen){ e.preventDefault(); closePickSheet(); return; }
+    if(e.key === 'Tab' && sheetOpen){
+      var fcs = $('pickSheet').querySelectorAll('button, [href]');
+      if(fcs.length){
+        var f0 = fcs[0], f1 = fcs[fcs.length-1];
+        if(e.shiftKey && (document.activeElement === f0 || !$('pickSheet').contains(document.activeElement))){ e.preventDefault(); f1.focus(); }
+        else if(!e.shiftKey && (document.activeElement === f1 || !$('pickSheet').contains(document.activeElement))){ e.preventDefault(); f0.focus(); }
+      }
+    }
     var k = (e.key || '').toLowerCase();
     var mod = e.ctrlKey || e.metaKey;
     var field = isField(e.target);

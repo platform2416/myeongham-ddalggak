@@ -5,7 +5,7 @@
    - 범위: sw.js 가 있는 폴더(./) 하위 전체 (sample/ 포함) */
 'use strict';
 
-var VERSION = 'myeongham-ddalggak-v1-2026-12-30';
+var VERSION = 'myeongham-ddalggak-v2-2026-12-30';
 var CACHE = 'myeongham-ddalggak-cache-' + VERSION;
 
 var PRECACHE = [
